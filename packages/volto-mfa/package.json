@@ -28,7 +28,9 @@
   },
   "addons": [],
   "theme": "",
-  "dependencies": {},
+  "dependencies": {
+    "qrcode.react": "^4.2.0"
+  },
   "peerDependencies": {
     "react": "^18.2.0",
     "react-dom": "^18.2.0"
@@ -37,11 +39,19 @@
     "@plone/registry": "workspace:*",
     "@plone/scripts": "workspace:*",
     "@plone/types": "workspace:*",
+    "@testing-library/react": "^16.2.0",
     "@types/react": "^18.3.1",
     "@types/react-dom": "^18.3.1",
-    "typescript": "^5.7.3",
-    "@testing-library/react": "^16.2.0",
+    "query-string": "^9.5.1",
+    "react-intl": "3.12.1",
+    "react-intl-redux": "2.3.0",
+    "react-redux": "8.1.2",
+    "react-router-dom": "5.2.0",
+    "react-toastify": "5.5.0",
+    "redux-mock-store": "1.5.4",
     "release-it": "^19.0.5",
+    "semantic-ui-react": "2.1.5",
+    "typescript": "^5.7.3",
     "vitest": "catalog:"
   }
 }

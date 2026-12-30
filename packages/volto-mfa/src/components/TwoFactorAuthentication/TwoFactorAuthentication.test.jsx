@@ -1,0 +1,119 @@
+import { fireEvent, render, screen } from '@testing-library/react';
+import configureStore from 'redux-mock-store';
+import { Provider } from 'react-intl-redux';
+import { MemoryRouter } from 'react-router-dom';
+import TwoFactorAuthentication from './TwoFactorAuthentication';
+
+const status = {
+  enabled: false,
+  required: false,
+  can_turn_off: true,
+  recovery_codes_left: 0,
+  remember_device: false,
+};
+
+// Answers the REST API requests in order, like Volto's api middleware.
+const renderPage = (responses) => {
+  const queue = [...responses];
+  const api = () => (next) => (action) => {
+    if (!action.request) return next(action);
+    next(action);
+    const response = queue.shift();
+    return response instanceof Error
+      ? Promise.reject(response)
+      : Promise.resolve(response);
+  };
+  const store = configureStore([api])({
+    userSession: { token: 'abc' },
+    intl: { locale: 'en', messages: {} },
+  });
+  render(
+    <Provider store={store}>
+      <MemoryRouter>
+        <TwoFactorAuthentication />
+      </MemoryRouter>
+    </Provider>,
+  );
+  return store;
+};
+
+const requests = (store) =>
+  store
+    .getActions()
+    .filter((action) => action.request)
+    .map(({ request }) => [request.op, request.path, request.data]);
+
+describe('TwoFactorAuthentication', () => {
+  it('sets up 2FA', async () => {
+    const store = renderPage([
+      status,
+      {
+        qr_code: 'otpauth://totp/jane@example.org?secret=ABCDEF',
+        secret: 'ABCDEF',
+      },
+      { recovery_codes: ['abcde-fghjk'] },
+      { ...status, enabled: true, recovery_codes_left: 1 },
+    ]);
+    fireEvent.click(await screen.findByRole('button', { name: 'Set up 2FA' }));
+    expect(await screen.findByText('ABCDEF')).toBeInTheDocument();
+    fireEvent.change(screen.getByLabelText('Code'), {
+      target: { value: '123456' },
+    });
+    fireEvent.click(screen.getByRole('button', { name: 'Verify' }));
+    expect(await screen.findByText(/abcde-fghjk/)).toBeInTheDocument();
+    fireEvent.click(screen.getByLabelText('I have stored my recovery codes'));
+    fireEvent.click(screen.getByRole('button', { name: 'Continue' }));
+    expect(
+      await screen.findByRole('button', { name: 'Turn off 2FA' }),
+    ).toBeInTheDocument();
+    expect(requests(store)).toEqual([
+      ['get', '@tfa', undefined],
+      ['post', '@tfa/setup', {}],
+      ['post', '@tfa/verify', { code: '123456' }],
+      ['get', '@tfa', undefined],
+    ]);
+  });
+
+  it('resets 2FA when it is required', async () => {
+    const store = renderPage([
+      { ...status, enabled: true, required: true, can_turn_off: false },
+      {
+        qr_code: 'otpauth://totp/jane@example.org?secret=NEWKEY',
+        secret: 'NEWKEY',
+      },
+    ]);
+    const input = await screen.findByLabelText(/To reset two-factor/);
+    expect(
+      screen.queryByRole('button', { name: 'Turn off 2FA' }),
+    ).not.toBeInTheDocument();
+    fireEvent.change(input, { target: { value: 'abcde-fghjk' } });
+    fireEvent.click(screen.getByRole('button', { name: 'Reset 2FA' }));
+    expect(await screen.findByText('NEWKEY')).toBeInTheDocument();
+    expect(
+      screen.getByText(
+        'Your current authenticator app keeps working until you enter a valid code from the new one.',
+      ),
+    ).toBeInTheDocument();
+    expect(requests(store)[1]).toEqual([
+      'post',
+      '@tfa/setup',
+      { code: 'abcde-fghjk' },
+    ]);
+  });
+
+  it('keeps 2FA on after a wrong code', async () => {
+    renderPage([
+      { ...status, enabled: true, recovery_codes_left: 10 },
+      new Error('Bad Request'),
+    ]);
+    fireEvent.change(await screen.findByLabelText(/To turn off/), {
+      target: { value: '000000' },
+    });
+    fireEvent.click(screen.getByRole('button', { name: 'Turn off 2FA' }));
+    expect(
+      await screen.findByText(
+        'The code is not valid. Two-factor authentication is still on.',
+      ),
+    ).toBeInTheDocument();
+  });
+});

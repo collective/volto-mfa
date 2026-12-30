@@ -7,3 +7,9 @@
 -->
 
 <!-- towncrier release notes start -->
+
+## 1.0.0-alpha.0 (unreleased)
+
+### Feature
+
+- Two-factor authentication for Volto, with pas.plugins.tfa: the code step after the password at login, the QR code when 2FA is required and not set up yet, recovery codes, "Remember this device for 30 days", and a "Two-factor authentication" page to set up, reset or turn off 2FA. [#1](https://github.com/collective/volto-mfa/issues/1)
