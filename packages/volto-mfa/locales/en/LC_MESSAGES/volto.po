@@ -11,6 +11,11 @@ msgstr ""
 "Content-Transfer-Encoding: \n"
 "Plural-Forms: \n"
 
+#. Default: "Back"
+#: components/messages
+msgid "Back"
+msgstr ""
+
 #. Default: "Both email address and password are case sensitive, check that caps lock is not enabled."
 #: components/Login/Login
 msgid "Both email address and password are case sensitive, check that caps lock is not enabled."
