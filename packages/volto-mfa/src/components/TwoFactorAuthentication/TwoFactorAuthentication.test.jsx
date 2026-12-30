@@ -4,6 +4,18 @@ import { Provider } from 'react-intl-redux';
 import { MemoryRouter } from 'react-router-dom';
 import TwoFactorAuthentication from './TwoFactorAuthentication';
 
+vi.mock('@plone/volto/components/manage/Toolbar/Toolbar', () => ({
+  default: ({ inner }) => <div id="mock-toolbar">{inner}</div>,
+}));
+
+beforeEach(() => {
+  const toolbar = document.createElement('div');
+  toolbar.id = 'toolbar';
+  document.body.append(toolbar);
+});
+
+afterEach(() => document.getElementById('toolbar').remove());
+
 const status = {
   enabled: false,
   required: false,
@@ -44,6 +56,16 @@ const requests = (store) =>
     .map(({ request }) => [request.op, request.path, request.data]);
 
 describe('TwoFactorAuthentication', () => {
+  it('shows the toolbar', async () => {
+    renderPage([status]);
+    expect(
+      await screen.findByRole('button', { name: 'Set up 2FA' }),
+    ).toBeInTheDocument();
+    const toolbar = document.getElementById('toolbar');
+    expect(toolbar.querySelector('#mock-toolbar')).not.toBeNull();
+    expect(toolbar.querySelector('a[href="/"]')).not.toBeNull();
+  });
+
   it('sets up 2FA', async () => {
     const store = renderPage([
       status,

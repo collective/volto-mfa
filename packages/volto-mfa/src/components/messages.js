@@ -118,6 +118,7 @@ export default defineMessages({
     defaultMessage:
       'The code is not valid. Two-factor authentication is still on.',
   },
+  back: { id: 'Back', defaultMessage: 'Back' },
   failed: {
     id: 'Something went wrong. Try again.',
     defaultMessage: 'Something went wrong. Try again.',

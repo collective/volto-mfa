@@ -2,12 +2,18 @@
  * The logged-in user's 2FA: set it up, make new recovery codes, turn it off.
  */
 import { useCallback, useEffect, useState } from 'react';
+import { createPortal } from 'react-dom';
 import { useDispatch, useSelector } from 'react-redux';
-import { Redirect } from 'react-router-dom';
+import { Link, Redirect, useLocation } from 'react-router-dom';
 import { useIntl } from 'react-intl';
 import { Button, Container, Form, Input, Message } from 'semantic-ui-react';
 
+import Icon from '@plone/volto/components/theme/Icon/Icon';
+import Toolbar from '@plone/volto/components/manage/Toolbar/Toolbar';
 import Helmet from '@plone/volto/helpers/Helmet/Helmet';
+import { getBaseUrl } from '@plone/volto/helpers/Url/Url';
+import { useClient } from '@plone/volto/hooks/client/useClient';
+import backSVG from '@plone/volto/icons/back.svg';
 
 import { getTwoFactorStatus, twoFactorAction } from '../../actions';
 import QRCodeSetup from '../QRCodeSetup/QRCodeSetup';
@@ -17,6 +23,8 @@ import messages from '../messages';
 const TwoFactorAuthentication = () => {
   const intl = useIntl();
   const dispatch = useDispatch();
+  const isClient = useClient();
+  const { pathname } = useLocation();
   const token = useSelector((state) => state.userSession.token);
   const [status, setStatus] = useState(null);
   // The new secret while setting up, or a new set of recovery codes.
@@ -199,6 +207,24 @@ const TwoFactorAuthentication = () => {
           </Button>
         </>
       )}
+      {isClient &&
+        createPortal(
+          <Toolbar
+            pathname={pathname}
+            hideDefaultViewButtons
+            inner={
+              <Link to={getBaseUrl(pathname) || '/'} className="item">
+                <Icon
+                  name={backSVG}
+                  className="contents circled"
+                  size="30px"
+                  title={intl.formatMessage(messages.back)}
+                />
+              </Link>
+            }
+          />,
+          document.getElementById('toolbar'),
+        )}
     </Container>
   );
 };
