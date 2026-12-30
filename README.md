@@ -8,14 +8,38 @@ Two-factor authentication for Volto, with pas.plugins.tfa
 
 ## Features
 
-<!-- List your awesome features here -->
+Two-factor authentication (2FA) with an authenticator app, for Volto sites
+with [pas.plugins.tfa](https://github.com/collective/pas.plugins.tfa) on the
+backend. It has the same features as the Classic UI of pas.plugins.tfa:
+
+- **Login**: after the password, users with 2FA enter the code from their
+  authenticator app, or one of their recovery codes. When 2FA is required on
+  the site, users without it see a QR code and can only continue after
+  entering a valid code.
+- **Recovery codes**: after setting up 2FA, users get recovery codes, which
+  they can download or copy. "Continue" only works after ticking "I have
+  stored my recovery codes".
+- **Remember this device for 30 days**: a checkbox in the code step, when the
+  site allows it.
+- **Log in with a passkey**: a button on the login form. The browser offers
+  the passkeys it has for the site, and after the fingerprint, face or device
+  PIN the user is logged in, without password and code. On a Mac this goes
+  straight to Touch ID. Users add and remove passkeys on the Two-factor
+  authentication page, after entering their password.
+- **Two-factor authentication page** (`/two-factor-authentication`): set up
+  2FA, make new recovery codes, turn 2FA off with a valid code, and manage
+  passkeys. When 2FA
+  is required, users can't turn it off, but can reset it with a new key for a
+  new phone.
+- The settings (2FA optional or required, remember this device) are in the
+  "Two-factor authentication" control panel, which Volto shows from the REST
+  API.
+
+The add-on replaces Volto's `/login` route.
 
 ## Installation
 
-To install your project, you must choose the method appropriate to your version of Volto.
-
-
-### Volto 18 and later
+The add-on works with Volto 19 and a backend with pas.plugins.tfa installed.
 
 Add `@plone-collective/volto-mfa` to your `package.json`:
 
@@ -31,55 +55,14 @@ Add `@plone-collective/volto-mfa` to your `volto.config.js`:
 const addons = ['@plone-collective/volto-mfa'];
 ```
 
-If this package provides a Volto theme, and you want to activate it, then add the following to your `volto.config.js`:
-
-```javascript
-const theme = '@plone-collective/volto-mfa';
-```
-
-### Volto 17 and earlier
-
-Create a new Volto project (you can skip this step if you already have one):
-
-```
-npm install -g yo @plone/generator-volto
-yo @plone/volto my-volto-project --addon @plone-collective/volto-mfa
-cd my-volto-project
-```
-
-Add `@plone-collective/volto-mfa` to your package.json:
-
-```JSON
-"addons": [
-    "@plone-collective/volto-mfa"
-],
-
-"dependencies": {
-    "@plone-collective/volto-mfa": "*"
-}
-```
-
-Download and install the new add-on by running:
-
-```
-yarn install
-```
-
-Start volto with:
-
-```
-yarn start
-```
-
 ## Test installation
 
-Visit http://localhost:3000/ in a browser, login, and check the awesome new features.
+Visit http://localhost:3000/login in a browser and log in. After logging in, http://localhost:3000/two-factor-authentication shows the 2FA settings of your account.
 
 
 ## Development
 
-The development of this add-on is done in isolation using a new approach using pnpm workspaces and latest `mrs-developer` and other Volto core improvements.
-For this reason, it only works with pnpm and Volto 18 (currently in alpha).
+The development of this add-on is done in isolation using pnpm workspaces and `mrs-developer`, so it only works with pnpm.
 
 
 ### Prerequisites ✅
