@@ -11,6 +11,16 @@ msgstr ""
 "Content-Transfer-Encoding: \n"
 "Plural-Forms: \n"
 
+#. Default: "Add a passkey"
+#: components/messages
+msgid "Add a passkey"
+msgstr ""
+
+#. Default: "Added"
+#: components/messages
+msgid "Added"
+msgstr ""
+
 #. Default: "Back"
 #: components/messages
 msgid "Back"
@@ -91,9 +101,19 @@ msgstr ""
 msgid "If you lose your phone, you can log in with one of these codes instead of a code from the app. Each code works once."
 msgstr ""
 
+#. Default: "Last used"
+#: components/messages
+msgid "Last used"
+msgstr ""
+
 #. Default: "Log in"
 #: components/Login/Login
 msgid "Log in"
+msgstr ""
+
+#. Default: "Log in with a passkey"
+#: components/messages
+msgid "Log in with a passkey"
 msgstr ""
 
 #. Default: "Login"
@@ -114,6 +134,21 @@ msgstr ""
 #. Default: "Make new recovery codes"
 #: components/messages
 msgid "Make new recovery codes"
+msgstr ""
+
+#. Default: "Name"
+#: components/messages
+msgid "Name"
+msgstr ""
+
+#. Default: "Never"
+#: components/messages
+msgid "Never"
+msgstr ""
+
+#. Default: "Passkeys"
+#: components/messages
+msgid "Passkeys"
 msgstr ""
 
 #. Default: "Password"
@@ -139,6 +174,11 @@ msgstr ""
 #. Default: "Remember this device for 30 days"
 #: components/messages
 msgid "Remember this device for 30 days"
+msgstr ""
+
+#. Default: "Remove"
+#: components/messages
+msgid "Remove"
 msgstr ""
 
 #. Default: "Reset"
@@ -184,6 +224,41 @@ msgstr ""
 #. Default: "The code is not valid. Two-factor authentication is still on."
 #: components/messages
 msgid "The code is not valid. Two-factor authentication is still on."
+msgstr ""
+
+#. Default: "The passkey is added. Next time, log in with \"Log in with a passkey\"."
+#: components/messages
+msgid "The passkey is added. Next time, log in with \"Log in with a passkey\"."
+msgstr ""
+
+#. Default: "The passkey is removed. Also remove it from your device or password manager."
+#: components/messages
+msgid "The passkey is removed. Also remove it from your device or password manager."
+msgstr ""
+
+#. Default: "The password is not valid."
+#: components/messages
+msgid "The password is not valid."
+msgstr ""
+
+#. Default: "This browser does not support passkeys."
+#: components/messages
+msgid "This browser does not support passkeys."
+msgstr ""
+
+#. Default: "This device already has a passkey for this site."
+#: components/messages
+msgid "This device already has a passkey for this site."
+msgstr ""
+
+#. Default: "This passkey does not work on this site. Log in with your password, or choose another passkey."
+#: components/messages
+msgid "This passkey does not work on this site. Log in with your password, or choose another passkey."
+msgstr ""
+
+#. Default: "To recognise it later, for example \"MacBook\" or \"Phone\"."
+#: components/messages
+msgid "To recognise it later, for example \"MacBook\" or \"Phone\"."
 msgstr ""
 
 #. Default: "To reset two-factor authentication, enter the code from your authenticator app, or a recovery code if you lost your phone"
@@ -241,9 +316,19 @@ msgstr ""
 msgid "When you log in, you enter a code from your authenticator app after your password."
 msgstr ""
 
+#. Default: "With a passkey you log in with your fingerprint, face or device PIN, without password and code. Passkeys only work on this site, so they cannot be phished."
+#: components/messages
+msgid "With a passkey you log in with your fingerprint, face or device PIN, without password and code. Passkeys only work on this site, so they cannot be phished."
+msgstr ""
+
 #. Default: "With two-factor authentication, you enter a code from an authenticator app on your phone after your password. Someone who knows your password can't log in without your phone."
 #: components/messages
 msgid "With two-factor authentication, you enter a code from an authenticator app on your phone after your password. Someone who knows your password can't log in without your phone."
+msgstr ""
+
+#. Default: "You have no passkeys yet."
+#: components/messages
+msgid "You have no passkeys yet."
 msgstr ""
 
 #. Default: "You have {count} recovery codes left. Making new codes replaces the old ones."
@@ -254,6 +339,11 @@ msgstr ""
 #. Default: "Your current authenticator app keeps working until you enter a valid code from the new one."
 #: components/messages
 msgid "Your current authenticator app keeps working until you enter a valid code from the new one."
+msgstr ""
+
+#. Default: "Your password, to confirm it is you"
+#: components/messages
+msgid "Your password, to confirm it is you"
 msgstr ""
 
 #. Default: "Your recovery codes"

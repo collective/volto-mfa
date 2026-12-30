@@ -8,6 +8,11 @@ vi.mock('@plone/volto/components/manage/Toolbar/Toolbar', () => ({
   default: ({ inner }) => <div id="mock-toolbar">{inner}</div>,
 }));
 
+// Tested on its own, with its own requests.
+vi.mock('../Passkeys/Passkeys', () => ({
+  default: () => <div id="mock-passkeys" />,
+}));
+
 beforeEach(() => {
   const toolbar = document.createElement('div');
   toolbar.id = 'toolbar';
@@ -64,6 +69,7 @@ describe('TwoFactorAuthentication', () => {
     const toolbar = document.getElementById('toolbar');
     expect(toolbar.querySelector('#mock-toolbar')).not.toBeNull();
     expect(toolbar.querySelector('a[href="/"]')).not.toBeNull();
+    expect(document.getElementById('mock-passkeys')).not.toBeNull();
   });
 
   it('sets up 2FA', async () => {

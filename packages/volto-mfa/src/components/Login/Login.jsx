@@ -28,7 +28,13 @@ import { LOGIN } from '@plone/volto/constants/ActionTypes';
 import { logout } from '@plone/volto/actions/userSession/userSession';
 import { purgeMessages } from '@plone/volto/actions/messages/messages';
 
-import { loginWithCode, loginWithPassword } from '../../actions';
+import {
+  loginWithCode,
+  loginWithPasskey,
+  loginWithPassword,
+  passkeyLoginOptions,
+} from '../../actions';
+import { getPasskey, hasPasskeys, isCancelled } from '../../helpers/passkeys';
 import QRCodeSetup from '../QRCodeSetup/QRCodeSetup';
 import RecoveryCodes from '../RecoveryCodes/RecoveryCodes';
 import mfaMessages from '../messages';
@@ -79,6 +85,7 @@ const Login = (props) => {
   const [remember, setRemember] = useState(false);
   const [codeError, setCodeError] = useState(false);
   const [loading, setLoading] = useState(false);
+  const [passkeyLoading, setPasskeyLoading] = useState(false);
   const [recovery, setRecovery] = useState(null);
 
   useEffect(() => {
@@ -133,6 +140,35 @@ const Login = (props) => {
             error
             title={intl.formatMessage(messages.loginFailed)}
             content={intl.formatMessage(messages.loginFailedContent)}
+          />,
+          { autoClose: false, toastId: 'loginFailed' },
+        );
+      });
+  };
+
+  // No login name needed: the browser offers the passkeys it has for this
+  // site, and a passkey replaces both password and code.
+  const onPasskey = () => {
+    setPasskeyLoading(true);
+    toast.dismiss('loginFailed');
+    dispatch(passkeyLoginOptions())
+      .then(({ options, challenge }) =>
+        getPasskey(options).then((credential) =>
+          dispatch(loginWithPasskey(credential, challenge)),
+        ),
+      )
+      .then((result) => {
+        setPasskeyLoading(false);
+        finish(result.token);
+      })
+      .catch((error) => {
+        setPasskeyLoading(false);
+        if (isCancelled(error)) return;
+        toast.error(
+          <Toast
+            error
+            title={intl.formatMessage(messages.loginFailed)}
+            content={intl.formatMessage(mfaMessages.loginPasskeyFailed)}
           />,
           { autoClose: false, toastId: 'loginFailed' },
         );
@@ -228,6 +264,19 @@ const Login = (props) => {
                 >
                   {intl.formatMessage(messages.login)}
                 </Button>
+                {isClient && hasPasskeys() && (
+                  <Button
+                    basic
+                    primary
+                    floated="left"
+                    type="button"
+                    id="login-form-passkey"
+                    loading={passkeyLoading}
+                    onClick={onPasskey}
+                  >
+                    {intl.formatMessage(mfaMessages.loginPasskey)}
+                  </Button>
+                )}
               </Segment>
             </Segment.Group>
           </Form>

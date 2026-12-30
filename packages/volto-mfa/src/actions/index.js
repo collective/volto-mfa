@@ -47,3 +47,61 @@ export function twoFactorAction(action, code) {
     },
   };
 }
+
+export const MFA_PASSKEYS = 'MFA_PASSKEYS';
+
+/** The logged-in user's passkeys: `GET @passkeys`. */
+export function getPasskeys() {
+  return {
+    type: MFA_PASSKEYS,
+    request: { op: 'get', path: '@passkeys' },
+  };
+}
+
+/** Options to make a passkey, after the password: `POST @passkeys/options`. */
+export function passkeyOptions(password) {
+  return {
+    type: MFA_ACTION,
+    request: { op: 'post', path: '@passkeys/options', data: { password } },
+  };
+}
+
+/** Store the new passkey: `POST @passkeys`. */
+export function addPasskey(credential, challenge, name) {
+  return {
+    type: MFA_ACTION,
+    request: {
+      op: 'post',
+      path: '@passkeys',
+      data: { credential, challenge, name },
+    },
+  };
+}
+
+/** `DELETE @passkeys/<id>` */
+export function removePasskey(id) {
+  return {
+    type: MFA_ACTION,
+    request: { op: 'del', path: `@passkeys/${id}` },
+  };
+}
+
+/** Options to log in with a passkey: `POST @passkey-login/options`. */
+export function passkeyLoginOptions() {
+  return {
+    type: MFA_LOGIN,
+    request: { op: 'post', path: '@passkey-login/options' },
+  };
+}
+
+/** Log in with a passkey: `POST @passkey-login`, a token as from `@login`. */
+export function loginWithPasskey(credential, challenge) {
+  return {
+    type: MFA_LOGIN,
+    request: {
+      op: 'post',
+      path: '@passkey-login',
+      data: { credential, challenge },
+    },
+  };
+}

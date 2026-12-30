@@ -16,6 +16,7 @@ import { useClient } from '@plone/volto/hooks/client/useClient';
 import backSVG from '@plone/volto/icons/back.svg';
 
 import { getTwoFactorStatus, twoFactorAction } from '../../actions';
+import Passkeys from '../Passkeys/Passkeys';
 import QRCodeSetup from '../QRCodeSetup/QRCodeSetup';
 import RecoveryCodes from '../RecoveryCodes/RecoveryCodes';
 import messages from '../messages';
@@ -207,6 +208,8 @@ const TwoFactorAuthentication = () => {
           </Button>
         </>
       )}
+
+      {status && !codes && !setup && <Passkeys />}
       {isClient &&
         createPortal(
           <Toolbar

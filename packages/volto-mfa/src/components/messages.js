@@ -148,4 +148,59 @@ export default defineMessages({
     id: 'Set up two-factor authentication to log in.',
     defaultMessage: 'Set up two-factor authentication to log in.',
   },
+  loginPasskey: {
+    id: 'Log in with a passkey',
+    defaultMessage: 'Log in with a passkey',
+  },
+  loginPasskeyFailed: {
+    id: 'This passkey does not work on this site. Log in with your password, or choose another passkey.',
+    defaultMessage:
+      'This passkey does not work on this site. Log in with your password, or choose another passkey.',
+  },
+  passkeysTitle: { id: 'Passkeys', defaultMessage: 'Passkeys' },
+  passkeysIntro: {
+    id: 'With a passkey you log in with your fingerprint, face or device PIN, without password and code. Passkeys only work on this site, so they cannot be phished.',
+    defaultMessage:
+      'With a passkey you log in with your fingerprint, face or device PIN, without password and code. Passkeys only work on this site, so they cannot be phished.',
+  },
+  passkeysNone: {
+    id: 'You have no passkeys yet.',
+    defaultMessage: 'You have no passkeys yet.',
+  },
+  passkeysUnsupported: {
+    id: 'This browser does not support passkeys.',
+    defaultMessage: 'This browser does not support passkeys.',
+  },
+  passkeyName: { id: 'Name', defaultMessage: 'Name' },
+  passkeyNameHelp: {
+    id: 'To recognise it later, for example "MacBook" or "Phone".',
+    defaultMessage: 'To recognise it later, for example "MacBook" or "Phone".',
+  },
+  passkeyAdded: { id: 'Added', defaultMessage: 'Added' },
+  passkeyLastUsed: { id: 'Last used', defaultMessage: 'Last used' },
+  passkeyNeverUsed: { id: 'Never', defaultMessage: 'Never' },
+  passkeyPassword: {
+    id: 'Your password, to confirm it is you',
+    defaultMessage: 'Your password, to confirm it is you',
+  },
+  addPasskey: { id: 'Add a passkey', defaultMessage: 'Add a passkey' },
+  removePasskey: { id: 'Remove', defaultMessage: 'Remove' },
+  passkeyIsAdded: {
+    id: 'The passkey is added. Next time, log in with "Log in with a passkey".',
+    defaultMessage:
+      'The passkey is added. Next time, log in with "Log in with a passkey".',
+  },
+  passkeyIsRemoved: {
+    id: 'The passkey is removed. Also remove it from your device or password manager.',
+    defaultMessage:
+      'The passkey is removed. Also remove it from your device or password manager.',
+  },
+  passwordInvalid: {
+    id: 'The password is not valid.',
+    defaultMessage: 'The password is not valid.',
+  },
+  passkeyExists: {
+    id: 'This device already has a passkey for this site.',
+    defaultMessage: 'This device already has a passkey for this site.',
+  },
 });

@@ -117,4 +117,86 @@ describe('Login', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Continue' }));
     expect(loggedIn(store).result).toEqual({ token: 'abc' });
   });
+
+  describe('with a passkey', () => {
+    const buffer = (text) => new TextEncoder().encode(text).buffer;
+
+    beforeEach(() => {
+      window.PublicKeyCredential = function PublicKeyCredential() {};
+      navigator.credentials = {
+        get: vi.fn().mockResolvedValue({
+          id: 'Y3JlZA',
+          rawId: buffer('cred'),
+          type: 'public-key',
+          authenticatorAttachment: 'platform',
+          getClientExtensionResults: () => ({}),
+          response: {
+            clientDataJSON: buffer('{}'),
+            authenticatorData: buffer('auth'),
+            signature: buffer('sig'),
+            userHandle: buffer('user'),
+          },
+        }),
+      };
+    });
+
+    afterEach(() => {
+      delete window.PublicKeyCredential;
+      delete navigator.credentials;
+    });
+
+    it('logs in without password and code', async () => {
+      const store = renderLogin([
+        {
+          options: {
+            challenge: 'AQID',
+            rpId: 'localhost',
+            allowCredentials: [],
+          },
+          challenge: 'signed',
+        },
+        { token: 'abc' },
+      ]);
+      fireEvent.click(
+        await screen.findByRole('button', { name: 'Log in with a passkey' }),
+      );
+      await waitFor(() => expect(loggedIn(store)).toBeTruthy());
+      expect(loggedIn(store).result).toEqual({ token: 'abc' });
+      const { publicKey } = navigator.credentials.get.mock.calls[0][0];
+      expect(Array.from(new Uint8Array(publicKey.challenge))).toEqual([
+        1, 2, 3,
+      ]);
+      expect(requests(store)[1]).toEqual({
+        challenge: 'signed',
+        credential: {
+          id: 'Y3JlZA',
+          rawId: 'Y3JlZA',
+          type: 'public-key',
+          authenticatorAttachment: 'platform',
+          clientExtensionResults: {},
+          response: {
+            clientDataJSON: 'e30',
+            authenticatorData: 'YXV0aA',
+            signature: 'c2ln',
+            userHandle: 'dXNlcg',
+          },
+        },
+      });
+    });
+
+    it('shows nothing when the user cancels', async () => {
+      navigator.credentials.get.mockRejectedValue(
+        new DOMException('Cancelled', 'NotAllowedError'),
+      );
+      const store = renderLogin([
+        { options: { challenge: 'AQID' }, challenge: 'signed' },
+      ]);
+      fireEvent.click(
+        await screen.findByRole('button', { name: 'Log in with a passkey' }),
+      );
+      await waitFor(() => expect(navigator.credentials.get).toHaveBeenCalled());
+      expect(requests(store)).toHaveLength(1);
+      expect(loggedIn(store)).toBeFalsy();
+    });
+  });
 });
