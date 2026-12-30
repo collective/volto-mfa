@@ -1,0 +1,10 @@
+{
+    "title": "Volto MFA",
+    "frontend_addon_name": "volto-mfa",
+    "description": "Two-factor authentication for Volto, with pas.plugins.tfa",
+    "author": "Jean-Paul Ladage",
+    "email": "collective@plone.org",
+    "github_organization": "collective",
+    "npm_package_name": "@plone-collective/volto-mfa",
+    "__template__": "frontend_addon"
+}
