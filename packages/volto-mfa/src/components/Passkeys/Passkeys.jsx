@@ -5,7 +5,14 @@
 import { useCallback, useEffect, useState } from 'react';
 import { useDispatch } from 'react-redux';
 import { useIntl } from 'react-intl';
-import { Button, Form, Input, Message, Table } from 'semantic-ui-react';
+import {
+  Button,
+  Divider,
+  Form,
+  Input,
+  Message,
+  Table,
+} from 'semantic-ui-react';
 
 import { useClient } from '@plone/volto/hooks/client/useClient';
 
@@ -93,6 +100,7 @@ const Passkeys = () => {
 
   return (
     <section id="mfa-passkeys">
+      <Divider hidden section />
       <h2>{intl.formatMessage(messages.passkeysTitle)}</h2>
       <p>{intl.formatMessage(messages.passkeysIntro)}</p>
       {message && (
