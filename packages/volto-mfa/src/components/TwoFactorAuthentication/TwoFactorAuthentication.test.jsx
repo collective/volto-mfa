@@ -144,4 +144,39 @@ describe('TwoFactorAuthentication', () => {
       ),
     ).toBeInTheDocument();
   });
+
+  it('makes new recovery codes after a code', async () => {
+    const store = renderPage([
+      { ...status, enabled: true, recovery_codes_left: 2 },
+      { recovery_codes: ['abcde-fghjk'] },
+    ]);
+    fireEvent.change(await screen.findByLabelText(/To make new recovery/), {
+      target: { value: '123456' },
+    });
+    fireEvent.click(
+      screen.getByRole('button', { name: 'Make new recovery codes' }),
+    );
+    expect(await screen.findByText(/abcde-fghjk/)).toBeInTheDocument();
+    expect(requests(store)[1]).toEqual([
+      'post',
+      '@tfa/recovery-codes',
+      { code: '123456' },
+    ]);
+  });
+
+  it('says when there were too many wrong codes', async () => {
+    renderPage([
+      { ...status, enabled: true, recovery_codes_left: 2 },
+      Object.assign(new Error('Too Many Requests'), { status: 429 }),
+    ]);
+    fireEvent.change(await screen.findByLabelText(/To make new recovery/), {
+      target: { value: '000000' },
+    });
+    fireEvent.click(
+      screen.getByRole('button', { name: 'Make new recovery codes' }),
+    );
+    expect(
+      await screen.findByText('Too many wrong codes. Try again in 15 minutes.'),
+    ).toBeInTheDocument();
+  });
 });

@@ -98,6 +98,19 @@ describe('Login', () => {
     expect(loggedIn(store)).toBeFalsy();
   });
 
+  it('says when there were too many wrong codes', async () => {
+    renderLogin([
+      { action: 'challenge', type: 'totp', login: 'jane-id' },
+      Object.assign(new Error('Too Many Requests'), { status: 429 }),
+    ]);
+    logInWithPassword();
+    await screen.findByLabelText('Code');
+    enterCode('000000');
+    expect(
+      await screen.findByText('Too many wrong codes. Try again in 15 minutes.'),
+    ).toBeInTheDocument();
+  });
+
   it('sets up 2FA and shows the recovery codes', async () => {
     const store = renderLogin([
       {

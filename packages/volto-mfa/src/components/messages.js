@@ -1,6 +1,6 @@
 import { defineMessages } from 'react-intl';
 
-export default defineMessages({
+const messages = defineMessages({
   title: {
     id: 'Two-factor authentication',
     defaultMessage: 'Two-factor authentication',
@@ -14,6 +14,10 @@ export default defineMessages({
   codeInvalid: {
     id: 'The code is not valid. Enter the current code.',
     defaultMessage: 'The code is not valid. Enter the current code.',
+  },
+  tooManyCodes: {
+    id: 'Too many wrong codes. Try again in 15 minutes.',
+    defaultMessage: 'Too many wrong codes. Try again in 15 minutes.',
   },
   verify: { id: 'Verify', defaultMessage: 'Verify' },
   cancel: { id: 'Cancel', defaultMessage: 'Cancel' },
@@ -101,6 +105,11 @@ export default defineMessages({
   newRecoveryCodes: {
     id: 'Make new recovery codes',
     defaultMessage: 'Make new recovery codes',
+  },
+  newRecoveryCodesHelp: {
+    id: 'To make new recovery codes, enter the code from your authenticator app, or one of your recovery codes',
+    defaultMessage:
+      'To make new recovery codes, enter the code from your authenticator app, or one of your recovery codes',
   },
   turnOffTitle: { id: 'Turn off', defaultMessage: 'Turn off' },
   turnOffHelp: {
@@ -204,3 +213,10 @@ export default defineMessages({
     defaultMessage: 'This device already has a passkey for this site.',
   },
 });
+
+// The message for a refused code: after 5 wrong codes the backend answers
+// 429 for 15 minutes.
+export const codeErrorMessage = (error) =>
+  error?.status === 429 ? messages.tooManyCodes : messages.codeInvalid;
+
+export default messages;

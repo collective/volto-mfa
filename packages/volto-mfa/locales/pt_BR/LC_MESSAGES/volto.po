@@ -261,6 +261,11 @@ msgstr ""
 msgid "This passkey does not work on this site. Log in with your password, or choose another passkey."
 msgstr ""
 
+#. Default: "To make new recovery codes, enter the code from your authenticator app, or one of your recovery codes"
+#: components/messages
+msgid "To make new recovery codes, enter the code from your authenticator app, or one of your recovery codes"
+msgstr ""
+
 #. Default: "To recognise it later, for example \"MacBook\" or \"Phone\"."
 #: components/messages
 msgid "To recognise it later, for example \"MacBook\" or \"Phone\"."
@@ -274,6 +279,11 @@ msgstr ""
 #. Default: "To turn off two-factor authentication, enter the code from your authenticator app"
 #: components/messages
 msgid "To turn off two-factor authentication, enter the code from your authenticator app"
+msgstr ""
+
+#. Default: "Too many wrong codes. Try again in 15 minutes."
+#: components/messages
+msgid "Too many wrong codes. Try again in 15 minutes."
 msgstr ""
 
 #. Default: "Turn off"

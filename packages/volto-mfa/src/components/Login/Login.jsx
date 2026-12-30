@@ -37,7 +37,7 @@ import {
 import { getPasskey, hasPasskeys, isCancelled } from '../../helpers/passkeys';
 import QRCodeSetup from '../QRCodeSetup/QRCodeSetup';
 import RecoveryCodes from '../RecoveryCodes/RecoveryCodes';
-import mfaMessages from '../messages';
+import mfaMessages, { codeErrorMessage } from '../messages';
 
 const messages = defineMessages({
   login: { id: 'Log in', defaultMessage: 'Log in' },
@@ -83,7 +83,8 @@ const Login = (props) => {
   const [challenge, setChallenge] = useState(null);
   const [code, setCode] = useState('');
   const [remember, setRemember] = useState(false);
-  const [codeError, setCodeError] = useState(false);
+  // The message for a refused code, or null.
+  const [codeError, setCodeError] = useState(null);
   const [loading, setLoading] = useState(false);
   const [passkeyLoading, setPasskeyLoading] = useState(false);
   const [recovery, setRecovery] = useState(null);
@@ -177,7 +178,7 @@ const Login = (props) => {
 
   const onCode = (value) => {
     setLoading(true);
-    setCodeError(false);
+    setCodeError(null);
     dispatch(
       loginWithCode(challenge.login, value, {
         remember,
@@ -193,17 +194,17 @@ const Login = (props) => {
         } else if (result?.token) {
           finish(result.token);
         } else {
-          setCodeError(true);
+          setCodeError(mfaMessages.codeInvalid);
         }
       })
-      .catch(() => {
+      .catch((error) => {
         setLoading(false);
-        setCodeError(true);
+        setCodeError(codeErrorMessage(error));
       });
   };
 
-  const codeErrorMessage = codeError && (
-    <Message negative>{intl.formatMessage(mfaMessages.codeInvalid)}</Message>
+  const codeErrorBox = codeError && (
+    <Message negative>{intl.formatMessage(codeError)}</Message>
   );
 
   return (
@@ -295,7 +296,7 @@ const Login = (props) => {
               </Segment>
               <Segment className="form">
                 <p>{intl.formatMessage(mfaMessages.loginCode)}</p>
-                {codeErrorMessage}
+                {codeErrorBox}
                 <Form.Field>
                   <label htmlFor="mfa-code">
                     {intl.formatMessage(mfaMessages.code)}
@@ -340,7 +341,7 @@ const Login = (props) => {
             </Segment>
             <Segment>
               <p>{intl.formatMessage(mfaMessages.loginSetUp)}</p>
-              {codeErrorMessage}
+              {codeErrorBox}
               <QRCodeSetup
                 qrCode={challenge.qr_code}
                 secret={secretFromUri(challenge.qr_code)}

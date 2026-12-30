@@ -19,7 +19,7 @@ import { getTwoFactorStatus, twoFactorAction } from '../../actions';
 import Passkeys from '../Passkeys/Passkeys';
 import QRCodeSetup from '../QRCodeSetup/QRCodeSetup';
 import RecoveryCodes from '../RecoveryCodes/RecoveryCodes';
-import messages from '../messages';
+import messages, { codeErrorMessage } from '../messages';
 
 const TwoFactorAuthentication = () => {
   const intl = useIntl();
@@ -32,6 +32,7 @@ const TwoFactorAuthentication = () => {
   const [setup, setSetup] = useState(null);
   const [codes, setCodes] = useState(null);
   const [code, setCode] = useState('');
+  const [recoveryCode, setRecoveryCode] = useState('');
   const [message, setMessage] = useState(null);
   const [loading, setLoading] = useState(false);
 
@@ -57,6 +58,8 @@ const TwoFactorAuthentication = () => {
   };
 
   const showError = (text) => () => setMessage({ negative: true, text });
+  const showCodeError = (error) =>
+    setMessage({ negative: true, text: codeErrorMessage(error) });
 
   const startSetup = () =>
     run('setup').then(setSetup).catch(showError(messages.failed));
@@ -69,7 +72,7 @@ const TwoFactorAuthentication = () => {
         setCode('');
         setSetup(result);
       })
-      .catch(showError(messages.codeInvalid));
+      .catch(showCodeError);
   };
 
   const verify = (value) =>
@@ -79,12 +82,18 @@ const TwoFactorAuthentication = () => {
         setCodes(result.recovery_codes);
         load();
       })
-      .catch(showError(messages.codeInvalid));
+      .catch(showCodeError);
 
-  const newCodes = () =>
-    run('recovery-codes')
-      .then((result) => setCodes(result.recovery_codes))
-      .catch(showError(messages.failed));
+  // A session is not enough to replace the codes: a code is needed too.
+  const newCodes = (event) => {
+    event.preventDefault();
+    run('recovery-codes', recoveryCode)
+      .then((result) => {
+        setRecoveryCode('');
+        setCodes(result.recovery_codes);
+      })
+      .catch(showCodeError);
+  };
 
   const turnOff = (event) => {
     event.preventDefault();
@@ -94,7 +103,13 @@ const TwoFactorAuthentication = () => {
         setMessage({ positive: true, text: messages.turnedOff });
         load();
       })
-      .catch(showError(messages.stillOn));
+      .catch((error) =>
+        setMessage({
+          negative: true,
+          text:
+            error?.status === 429 ? messages.tooManyCodes : messages.stillOn,
+        }),
+      );
   };
 
   return (
@@ -144,9 +159,23 @@ const TwoFactorAuthentication = () => {
               count: status.recovery_codes_left,
             })}
           </p>
-          <Button type="button" onClick={newCodes} loading={loading}>
-            {intl.formatMessage(messages.newRecoveryCodes)}
-          </Button>
+          <Form onSubmit={newCodes}>
+            <Form.Field>
+              <label htmlFor="mfa-recovery-code">
+                {intl.formatMessage(messages.newRecoveryCodesHelp)}
+              </label>
+              <Input
+                id="mfa-recovery-code"
+                autoComplete="one-time-code"
+                required
+                value={recoveryCode}
+                onChange={(event, { value }) => setRecoveryCode(value)}
+              />
+            </Form.Field>
+            <Button type="submit" loading={loading}>
+              {intl.formatMessage(messages.newRecoveryCodes)}
+            </Button>
+          </Form>
           {status.required && (
             <>
               <h2>{intl.formatMessage(messages.resetTitle)}</h2>
