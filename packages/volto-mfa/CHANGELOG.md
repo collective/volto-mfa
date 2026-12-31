@@ -13,6 +13,7 @@
 ### Feature
 
 - Two-factor authentication for Volto, with pas.plugins.tfa: the code step after the password at login, the QR code when 2FA is required and not set up yet, recovery codes, "Remember this device for 30 days", "Log in with a passkey" on the login form, and a "Two-factor authentication" page to set up, reset or turn off 2FA, to make new recovery codes (after a code) and to add or remove passkeys. After 5 wrong codes, a message says to try again in 15 minutes. [#1](https://github.com/collective/volto-mfa/issues/1)
+- Translations in German, Spanish and Brazilian Portuguese.
 
 ### Internal
 

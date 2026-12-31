@@ -14,355 +14,355 @@ msgstr ""
 #. Default: "Add a passkey"
 #: components/messages
 msgid "Add a passkey"
-msgstr ""
+msgstr "Passkey hinzufügen"
 
 #. Default: "Added"
 #: components/messages
 msgid "Added"
-msgstr ""
+msgstr "Hinzugefügt"
 
 #. Default: "Back"
 #: components/messages
 msgid "Back"
-msgstr ""
+msgstr "Zurück"
 
 #. Default: "Both email address and password are case sensitive, check that caps lock is not enabled."
 #: components/Login/Login
 msgid "Both email address and password are case sensitive, check that caps lock is not enabled."
-msgstr ""
+msgstr "Sowohl E-Mail Adresse als auch Passwort unterscheiden zwischen Groß- und Kleinschreibung, stellen Sie sicher dass die Hochstelltaste nicht aktiviert ist."
 
 #. Default: "Can't scan the QR code?"
 #: components/messages
 msgid "Can't scan the QR code?"
-msgstr ""
+msgstr "Sie können den QR-Code nicht scannen?"
 
 #. Default: "Cancel"
 #: components/messages
 msgid "Cancel"
-msgstr ""
+msgstr "Abbrechen"
 
 #. Default: "Code"
 #: components/messages
 msgid "Code"
-msgstr ""
+msgstr "Code"
 
 #. Default: "Continue"
 #: components/messages
 msgid "Continue"
-msgstr ""
+msgstr "Weiter"
 
 #. Default: "Copied"
 #: components/messages
 msgid "Copied"
-msgstr ""
+msgstr "Kopiert"
 
 #. Default: "Copy"
 #: components/messages
 msgid "Copy"
-msgstr ""
+msgstr "Kopieren"
 
 #. Default: "Download"
 #: components/messages
 msgid "Download"
-msgstr ""
+msgstr "Herunterladen"
 
 #. Default: "Enter the code from your authenticator app to log in."
 #: components/messages
 msgid "Enter the code from your authenticator app to log in."
-msgstr ""
+msgstr "Geben Sie den Code aus Ihrer Authenticator-App ein, um sich anzumelden."
 
 #. Default: "Enter the code from your authenticator app, or one of your recovery codes."
 #: components/messages
 msgid "Enter the code from your authenticator app, or one of your recovery codes."
-msgstr ""
+msgstr "Geben Sie den Code aus Ihrer Authenticator-App oder einen Ihrer Wiederherstellungscodes ein."
 
 #. Default: "Enter the code that the app shows, to confirm it works."
 #: components/messages
 msgid "Enter the code that the app shows, to confirm it works."
-msgstr ""
+msgstr "Geben Sie den Code ein, den die App anzeigt, um zu bestätigen, dass es funktioniert."
 
 #. Default: "Enter this key in your authenticator app:"
 #: components/messages
 msgid "Enter this key in your authenticator app:"
-msgstr ""
+msgstr "Geben Sie diesen Schlüssel in Ihrer Authenticator-App ein:"
 
 #. Default: "For a new phone or authenticator app, set up two-factor authentication again with a new key. Your current app keeps working until you enter a valid code from the new one."
 #: components/messages
 msgid "For a new phone or authenticator app, set up two-factor authentication again with a new key. Your current app keeps working until you enter a valid code from the new one."
-msgstr ""
+msgstr "Für ein neues Telefon oder eine neue Authenticator-App richten Sie die Zwei-Faktor-Authentifizierung mit einem neuen Schlüssel erneut ein. Ihre bisherige App funktioniert weiter, bis Sie einen gültigen Code aus der neuen eingeben."
 
 #. Default: "I have stored my recovery codes"
 #: components/messages
 msgid "I have stored my recovery codes"
-msgstr ""
+msgstr "Ich habe meine Wiederherstellungscodes gespeichert"
 
 #. Default: "If you lose your phone, you can log in with one of these codes instead of a code from the app. Each code works once."
 #: components/messages
 msgid "If you lose your phone, you can log in with one of these codes instead of a code from the app. Each code works once."
-msgstr ""
+msgstr "Wenn Sie Ihr Telefon verlieren, können Sie sich mit einem dieser Codes statt mit einem Code aus der App anmelden. Jeder Code funktioniert nur einmal."
 
 #. Default: "Last used"
 #: components/messages
 msgid "Last used"
-msgstr ""
+msgstr "Zuletzt verwendet"
 
 #. Default: "Log in"
 #: components/Login/PasswordStep
 msgid "Log in"
-msgstr ""
+msgstr "Anmelden"
 
 #. Default: "Log in with a passkey"
 #: components/messages
 msgid "Log in with a passkey"
-msgstr ""
+msgstr "Mit Passkey anmelden"
 
 #. Default: "Login"
 #: components/Login/Login
 #: components/Login/PasswordStep
 msgid "Login"
-msgstr ""
+msgstr "Einloggen"
 
 #. Default: "Login Failed"
 #: components/Login/Login
 msgid "Login Failed"
-msgstr ""
+msgstr "Login fehlgeschlagen"
 
 #. Default: "Login Name"
 #: components/Login/PasswordStep
 msgid "Login Name"
-msgstr ""
+msgstr "Benutzername"
 
 #. Default: "Make new recovery codes"
 #: components/messages
 msgid "Make new recovery codes"
-msgstr ""
+msgstr "Neue Wiederherstellungscodes erstellen"
 
 #. Default: "Name"
 #: components/messages
 msgid "Name"
-msgstr ""
+msgstr "Name"
 
 #. Default: "Never"
 #: components/messages
 msgid "Never"
-msgstr ""
+msgstr "Nie"
 
 #. Default: "Passkeys"
 #: components/messages
 msgid "Passkeys"
-msgstr ""
+msgstr "Passkeys"
 
 #. Default: "Password"
 #: components/Login/PasswordStep
 msgid "Password"
-msgstr ""
+msgstr "Passwort"
 
 #. Default: "QR code"
 #: components/messages
 msgid "QR code"
-msgstr ""
+msgstr "QR-Code"
 
 #. Default: "Recovery codes"
 #: components/messages
 msgid "Recovery codes"
-msgstr ""
+msgstr "Wiederherstellungscodes"
 
 #. Default: "Register"
 #: components/Login/PasswordStep
 msgid "Register"
-msgstr ""
+msgstr "Registrieren"
 
 #. Default: "Remember this device for 30 days"
 #: components/messages
 msgid "Remember this device for 30 days"
-msgstr ""
+msgstr "Dieses Gerät 30 Tage lang merken"
 
 #. Default: "Remove"
 #: components/messages
 msgid "Remove"
-msgstr ""
+msgstr "Entfernen"
 
 #. Default: "Reset"
 #: components/messages
 msgid "Reset"
-msgstr ""
+msgstr "Zurücksetzen"
 
 #. Default: "Reset 2FA"
 #: components/messages
 msgid "Reset 2FA"
-msgstr ""
+msgstr "2FA zurücksetzen"
 
 #. Default: "Scan the QR code with an authenticator app on your phone."
 #: components/messages
 msgid "Scan the QR code with an authenticator app on your phone."
-msgstr ""
+msgstr "Scannen Sie den QR-Code mit einer Authenticator-App auf Ihrem Telefon."
 
 #. Default: "Set up 2FA"
 #: components/messages
 msgid "Set up 2FA"
-msgstr ""
+msgstr "2FA einrichten"
 
 #. Default: "Set up two-factor authentication to log in."
 #: components/messages
 msgid "Set up two-factor authentication to log in."
-msgstr ""
+msgstr "Richten Sie die Zwei-Faktor-Authentifizierung ein, um sich anzumelden."
 
 #. Default: "Something went wrong. Try again."
 #: components/messages
 msgid "Something went wrong. Try again."
-msgstr ""
+msgstr "Etwas ist schiefgelaufen. Versuchen Sie es erneut."
 
 #. Default: "Store them somewhere safe, for example in a password manager. They are not shown again."
 #: components/messages
 msgid "Store them somewhere safe, for example in a password manager. They are not shown again."
-msgstr ""
+msgstr "Bewahren Sie sie an einem sicheren Ort auf, zum Beispiel in einem Passwort-Manager. Sie werden nicht noch einmal angezeigt."
 
 #. Default: "The code is not valid. Enter the current code."
 #: components/messages
 msgid "The code is not valid. Enter the current code."
-msgstr ""
+msgstr "Der Code ist ungültig. Geben Sie den aktuellen Code ein."
 
 #. Default: "The code is not valid. Two-factor authentication is still on."
 #: components/messages
 msgid "The code is not valid. Two-factor authentication is still on."
-msgstr ""
+msgstr "Der Code ist ungültig. Die Zwei-Faktor-Authentifizierung ist weiterhin aktiviert."
 
 #. Default: "The passkey is added. Next time, log in with \"Log in with a passkey\"."
 #: components/messages
 msgid "The passkey is added. Next time, log in with \"Log in with a passkey\"."
-msgstr ""
+msgstr "Der Passkey wurde hinzugefügt. Melden Sie sich beim nächsten Mal mit „Mit Passkey anmelden“ an."
 
 #. Default: "The passkey is removed. Also remove it from your device or password manager."
 #: components/messages
 msgid "The passkey is removed. Also remove it from your device or password manager."
-msgstr ""
+msgstr "Der Passkey wurde entfernt. Entfernen Sie ihn auch von Ihrem Gerät oder aus Ihrem Passwort-Manager."
 
 #. Default: "The password is not valid."
 #: components/messages
 msgid "The password is not valid."
-msgstr ""
+msgstr "Das Passwort ist ungültig."
 
 #. Default: "This browser does not support passkeys."
 #: components/messages
 msgid "This browser does not support passkeys."
-msgstr ""
+msgstr "Dieser Browser unterstützt keine Passkeys."
 
 #. Default: "This device already has a passkey for this site."
 #: components/messages
 msgid "This device already has a passkey for this site."
-msgstr ""
+msgstr "Dieses Gerät hat bereits einen Passkey für diese Website."
 
 #. Default: "This passkey does not work on this site. Log in with your password, or choose another passkey."
 #: components/messages
 msgid "This passkey does not work on this site. Log in with your password, or choose another passkey."
-msgstr ""
+msgstr "Dieser Passkey funktioniert auf dieser Website nicht. Melden Sie sich mit Ihrem Passwort an oder wählen Sie einen anderen Passkey."
 
 #. Default: "To make new recovery codes, enter the code from your authenticator app, or one of your recovery codes"
 #: components/messages
 msgid "To make new recovery codes, enter the code from your authenticator app, or one of your recovery codes"
-msgstr ""
+msgstr "Um neue Wiederherstellungscodes zu erstellen, geben Sie den Code aus Ihrer Authenticator-App oder einen Ihrer Wiederherstellungscodes ein"
 
 #. Default: "To recognise it later, for example \"MacBook\" or \"Phone\"."
 #: components/messages
 msgid "To recognise it later, for example \"MacBook\" or \"Phone\"."
-msgstr ""
+msgstr "Um ihn später wiederzuerkennen, zum Beispiel „MacBook“ oder „Telefon“."
 
 #. Default: "To reset two-factor authentication, enter the code from your authenticator app, or a recovery code if you lost your phone"
 #: components/messages
 msgid "To reset two-factor authentication, enter the code from your authenticator app, or a recovery code if you lost your phone"
-msgstr ""
+msgstr "Um die Zwei-Faktor-Authentifizierung zurückzusetzen, geben Sie den Code aus Ihrer Authenticator-App ein, oder einen Wiederherstellungscode, wenn Sie Ihr Telefon verloren haben"
 
 #. Default: "To turn off two-factor authentication, enter the code from your authenticator app"
 #: components/messages
 msgid "To turn off two-factor authentication, enter the code from your authenticator app"
-msgstr ""
+msgstr "Um die Zwei-Faktor-Authentifizierung zu deaktivieren, geben Sie den Code aus Ihrer Authenticator-App ein"
 
 #. Default: "Too many wrong codes. Try again in 15 minutes."
 #: components/messages
 msgid "Too many wrong codes. Try again in 15 minutes."
-msgstr ""
+msgstr "Zu viele falsche Codes. Versuchen Sie es in 15 Minuten erneut."
 
 #. Default: "Turn off"
 #: components/messages
 msgid "Turn off"
-msgstr ""
+msgstr "Deaktivieren"
 
 #. Default: "Turn off 2FA"
 #: components/messages
 msgid "Turn off 2FA"
-msgstr ""
+msgstr "2FA deaktivieren"
 
 #. Default: "Two-factor authentication"
 #: components/messages
 msgid "Two-factor authentication"
-msgstr ""
+msgstr "Zwei-Faktor-Authentifizierung"
 
 #. Default: "Two-factor authentication is off."
 #: components/messages
 msgid "Two-factor authentication is off."
-msgstr ""
+msgstr "Die Zwei-Faktor-Authentifizierung ist deaktiviert."
 
 #. Default: "Two-factor authentication is on."
 #: components/messages
 msgid "Two-factor authentication is on."
-msgstr ""
+msgstr "Die Zwei-Faktor-Authentifizierung ist aktiviert."
 
 #. Default: "Two-factor authentication is required on this site, so it can't be turned off."
 #: components/messages
 msgid "Two-factor authentication is required on this site, so it can't be turned off."
-msgstr ""
+msgstr "Die Zwei-Faktor-Authentifizierung ist auf dieser Website vorgeschrieben und kann daher nicht deaktiviert werden."
 
 #. Default: "Two-factor authentication is required on this site. Set it up now, or you will be asked to the next time you log in."
 #: components/messages
 msgid "Two-factor authentication is required on this site. Set it up now, or you will be asked to the next time you log in."
-msgstr ""
+msgstr "Die Zwei-Faktor-Authentifizierung ist auf dieser Website vorgeschrieben. Richten Sie sie jetzt ein, sonst werden Sie bei der nächsten Anmeldung dazu aufgefordert."
 
 #. Default: "Verify"
 #: components/messages
 msgid "Verify"
-msgstr ""
+msgstr "Bestätigen"
 
 #. Default: "When you log in, you enter a code from your authenticator app after your password."
 #: components/messages
 msgid "When you log in, you enter a code from your authenticator app after your password."
-msgstr ""
+msgstr "Bei der Anmeldung geben Sie nach Ihrem Passwort einen Code aus Ihrer Authenticator-App ein."
 
 #. Default: "With a passkey you log in with your fingerprint, face or device PIN, without password and code. Passkeys only work on this site, so they cannot be phished."
 #: components/messages
 msgid "With a passkey you log in with your fingerprint, face or device PIN, without password and code. Passkeys only work on this site, so they cannot be phished."
-msgstr ""
+msgstr "Mit einem Passkey melden Sie sich mit Ihrem Fingerabdruck, Ihrem Gesicht oder der PIN Ihres Geräts an, ohne Passwort und Code. Passkeys funktionieren nur auf dieser Website, daher können sie nicht durch Phishing abgegriffen werden."
 
 #. Default: "With two-factor authentication, you enter a code from an authenticator app on your phone after your password. Someone who knows your password can't log in without your phone."
 #: components/messages
 msgid "With two-factor authentication, you enter a code from an authenticator app on your phone after your password. Someone who knows your password can't log in without your phone."
-msgstr ""
+msgstr "Mit der Zwei-Faktor-Authentifizierung geben Sie nach Ihrem Passwort einen Code aus einer Authenticator-App auf Ihrem Telefon ein. Wer Ihr Passwort kennt, kann sich ohne Ihr Telefon nicht anmelden."
 
 #. Default: "You have no passkeys yet."
 #: components/messages
 msgid "You have no passkeys yet."
-msgstr ""
+msgstr "Sie haben noch keine Passkeys."
 
 #. Default: "You have {count} recovery codes left. Making new codes replaces the old ones."
 #: components/messages
 msgid "You have {count} recovery codes left. Making new codes replaces the old ones."
-msgstr ""
+msgstr "Sie haben noch {count} Wiederherstellungscodes. Neue Codes ersetzen die alten."
 
 #. Default: "Your current authenticator app keeps working until you enter a valid code from the new one."
 #: components/messages
 msgid "Your current authenticator app keeps working until you enter a valid code from the new one."
-msgstr ""
+msgstr "Ihre bisherige Authenticator-App funktioniert weiter, bis Sie einen gültigen Code aus der neuen eingeben."
 
 #. Default: "Your password, to confirm it is you"
 #: components/messages
 msgid "Your password, to confirm it is you"
-msgstr ""
+msgstr "Ihr Passwort, um zu bestätigen, dass Sie es sind"
 
 #. Default: "Your recovery codes"
 #: components/messages
 msgid "Your recovery codes"
-msgstr ""
+msgstr "Ihre Wiederherstellungscodes"
 
 #. Default: "Forgot your password?"
 #: components/Login/PasswordStep
 msgid "box_forgot_password_option"
-msgstr ""
+msgstr "Passwort vergessen?"
