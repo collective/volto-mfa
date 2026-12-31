@@ -1,8 +1,9 @@
 import { useState } from 'react';
 import { useIntl } from 'react-intl';
-import { Button, Form, Grid, Input } from 'semantic-ui-react';
+import { Button, Form, Input } from 'semantic-ui-react';
 import { QRCodeSVG } from 'qrcode.react';
 import messages from '../messages';
+import './QRCodeSetup.css';
 
 /**
  * The QR code and key of a new secret, with a code input to confirm it.
@@ -19,15 +20,15 @@ const QRCodeSetup = ({ qrCode, secret, onSubmit, onCancel, loading }) => {
         onSubmit(code);
       }}
     >
-      <Grid stackable>
-        <Grid.Column width={5}>
+      <div className="mfa-qrcode-setup-columns">
+        <div>
           <QRCodeSVG
             value={qrCode}
             size={200}
             title={intl.formatMessage(messages.qrCode)}
           />
-        </Grid.Column>
-        <Grid.Column width={7}>
+        </div>
+        <div>
           <ol>
             <li>{intl.formatMessage(messages.scan)}</li>
             <li>{intl.formatMessage(messages.enterCode)}</li>
@@ -60,8 +61,8 @@ const QRCodeSetup = ({ qrCode, secret, onSubmit, onCancel, loading }) => {
               {intl.formatMessage(messages.cancel)}
             </Button>
           )}
-        </Grid.Column>
-      </Grid>
+        </div>
+      </div>
     </Form>
   );
 };

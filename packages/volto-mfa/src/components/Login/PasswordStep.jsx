@@ -6,6 +6,7 @@ import { defineMessages, useIntl } from 'react-intl';
 import config from '@plone/volto/registry';
 
 import mfaMessages from '../messages';
+import './PasswordStep.css';
 
 const messages = defineMessages({
   login: { id: 'Log in', defaultMessage: 'Log in' },
