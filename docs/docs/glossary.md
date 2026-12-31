@@ -1,18 +1,11 @@
 ---
 myst:
   html_meta:
-    "description": "Terms and definitions used throughout the Plone Sphinx Theme documentation."
-    "property=og:description": "Terms and definitions used throughout the Plone Sphinx Theme documentation."
+    "description": "Terms used in the Volto MFA documentation."
+    "property=og:description": "Terms used in the Volto MFA documentation."
     "property=og:title": "Glossary"
-    "keywords": "Plone, documentation, glossary, term, definition"
+    "keywords": "Volto MFA, glossary, two-factor authentication, TOTP, passkey, recovery code, PAS"
 ---
-
-This glossary provides example terms and definitions relevant to **Volto MFA**.
-Two-factor authentication for Volto, with pas.plugins.tfa
-
-```{note}
-This is an example glossary demonstrating MyST Markdown’s `{glossary}` directive. You can adapt it for your project’s appendix by editing or replacing these entries with your own terms and definitions.
-```
 
 (glossary-label)=
 
@@ -23,35 +16,45 @@ This is an example glossary demonstrating MyST Markdown’s `{glossary}` directi
 
 Plone
     [Plone](https://plone.org/) is an open-source content management system that is used to create, edit, and manage digital content, like websites, intranets and custom solutions.
-    It comes with over 20 years of growth, optimisations, and refinements.
-    The result is a system trusted by governments, universities, businesses, and other organisations all over the world.
+
+Volto
+    [Volto](https://github.com/plone/volto) is the React-based frontend of Plone.
+    It talks to the backend through the {term}`REST API`.
 
 add-on
     An add-on in Plone extends its functionality.
     It is code that is released as a package to make it easier to install.
 
-    In Volto, an add-on is a JavaScript package.
+    In Volto, an add-on is a JavaScript package, such as Volto MFA.
 
-    In Plone core, an add-on is a Python package.
+    In Plone core, an add-on is a Python package, such as pas.plugins.tfa.
 
-    -   [Plone core add-ons](https://github.com/collective/awesome-plone#readme)
-    -   [Volto add-ons](https://github.com/collective/awesome-volto#readme)
-    -   [Add-ons tagged with the trove classifier `Framework :: Plone` on PyPI](https://pypi.org/search/?c=Framework+%3A%3A+Plone)
+REST API
+    [plone.restapi](https://6.docs.plone.org/plone.restapi/docs/source/index.html) gives access to a Plone site in JSON.
+    Volto uses it for everything, including the login.
 
-Plone Sphinx Theme
-plone-sphinx-theme
-    [Plone Sphinx Theme](https://plone-sphinx-theme.readthedocs.io/) is a Sphinx theme for [Plone 6 Documentation](https://6.docs.plone.org/), [Plone Conference Training](https://training.plone.org/), and documentation of various Plone packages.
-    This scaffold uses Plone Sphinx Theme.
+PAS
+Pluggable Authentication Service
+    The part of Plone that checks who a user is.
+    Plugins add ways to log in or extra checks, such as pas.plugins.tfa for the second factor.
 
-Markedly Structured Text
-MyST
-    [Markedly Structured Text (MyST)](https://myst-parser.readthedocs.io/en/latest/) is a rich and extensible flavor of Markdown, for authoring Plone Documentation.
-    The sample documentation in this scaffold is written in MyST.
+two-factor authentication
+2FA
+    A login that needs two different kinds of proof: something the user knows, such as a password, and something the user has, such as a phone.
 
-Sphinx
-    [Sphinx](https://www.sphinx-doc.org/en/master/) is a tool that makes it easy to create intelligent and beautiful documentation.
-    It was originally created for Python documentation, and it has excellent facilities for the documentation of software projects in a range of languages.
-    It can generate multiple output formats, including HTML and PDF, from a single source.
-    This scaffold uses Sphinx to generate documentation in HTML format.
+authenticator app
+    An app on a phone or computer that shows a new {term}`TOTP` code every 30 seconds, such as Google Authenticator, Microsoft Authenticator, Aegis, 1Password or Bitwarden.
 
+TOTP
+    Time-based one-time password, an open standard (RFC 6238).
+    The site and the {term}`authenticator app` share a secret key, and both compute a 6-digit code from that key and the current time.
+
+recovery code
+    A code for a user who has lost the phone, used instead of a code from the {term}`authenticator app`.
+    Each one works once.
+
+passkey
+    A key pair that a device makes for one site, used to log in with a fingerprint, face or device PIN instead of password and code.
+    The site stores only the public key.
+    Passkeys are based on the WebAuthn standard.
 ```

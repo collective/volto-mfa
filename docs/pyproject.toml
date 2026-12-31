@@ -31,7 +31,7 @@ classifiers = [
 [dependency-groups]
 dev = [
     "graphviz",
-    "linkify-it-py",
+    "linkify-it-py<3",  # 3.0.0 breaks markdown-it-py 4.4: 'LinkifyIt' object has no attribute 'pretest'
     "myst-parser",
     "plone-sphinx-theme>=1.4.1",  # Use the latest stable version or a minimum
     "setuptools",  # required by sphinxcontrib.httpexample, remove when it migrates to importlib. See https://github.com/collective/sphinxcontrib-httpexample/issues/106
