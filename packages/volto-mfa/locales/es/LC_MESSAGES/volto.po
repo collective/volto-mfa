@@ -114,7 +114,7 @@ msgid "Last used"
 msgstr ""
 
 #. Default: "Log in"
-#: components/Login/Login
+#: components/Login/PasswordStep
 msgid "Log in"
 msgstr ""
 
@@ -125,6 +125,7 @@ msgstr ""
 
 #. Default: "Login"
 #: components/Login/Login
+#: components/Login/PasswordStep
 msgid "Login"
 msgstr ""
 
@@ -134,7 +135,7 @@ msgid "Login Failed"
 msgstr ""
 
 #. Default: "Login Name"
-#: components/Login/Login
+#: components/Login/PasswordStep
 msgid "Login Name"
 msgstr ""
 
@@ -159,7 +160,7 @@ msgid "Passkeys"
 msgstr ""
 
 #. Default: "Password"
-#: components/Login/Login
+#: components/Login/PasswordStep
 msgid "Password"
 msgstr ""
 
@@ -174,7 +175,7 @@ msgid "Recovery codes"
 msgstr ""
 
 #. Default: "Register"
-#: components/Login/Login
+#: components/Login/PasswordStep
 msgid "Register"
 msgstr ""
 
@@ -369,6 +370,6 @@ msgid "Your recovery codes"
 msgstr ""
 
 #. Default: "Forgot your password?"
-#: components/Login/Login
+#: components/Login/PasswordStep
 msgid "box_forgot_password_option"
 msgstr ""

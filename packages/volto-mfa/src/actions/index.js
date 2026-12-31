@@ -4,6 +4,7 @@
  * The components use the promise that `dispatch` returns, so these actions
  * need no reducers: the results are shown once and not kept in the store.
  */
+import { LOGIN } from '@plone/volto/constants/ActionTypes';
 
 export const MFA_LOGIN = 'MFA_LOGIN';
 export const MFA_STATUS = 'MFA_STATUS';
@@ -104,4 +105,13 @@ export function loginWithPasskey(credential, challenge) {
       data: { credential, challenge },
     },
   };
+}
+
+/**
+ * Log in to Volto with a token from `@login` or `@passkey-login`: the
+ * success action of Volto's own login, which its userSession reducer
+ * stores. The only place that depends on Volto's login reducer.
+ */
+export function loginSucceeded(token) {
+  return { type: `${LOGIN}_SUCCESS`, result: { token } };
 }
