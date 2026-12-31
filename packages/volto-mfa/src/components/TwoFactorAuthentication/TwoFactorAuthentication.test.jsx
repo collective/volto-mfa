@@ -179,4 +179,20 @@ describe('TwoFactorAuthentication', () => {
       await screen.findByText('Too many wrong codes. Try again in 15 minutes.'),
     ).toBeInTheDocument();
   });
+
+  it('keeps the input of each form', async () => {
+    renderPage([
+      { ...status, enabled: true, recovery_codes_left: 2 },
+      new Error('Bad Request'),
+    ]);
+    const recovery = await screen.findByLabelText(/To make new recovery/);
+    const turnOff = screen.getByLabelText(/To turn off/);
+    fireEvent.change(turnOff, { target: { value: '000000' } });
+    fireEvent.click(screen.getByRole('button', { name: 'Turn off 2FA' }));
+    await screen.findByText(
+      'The code is not valid. Two-factor authentication is still on.',
+    );
+    expect(turnOff).toHaveValue('000000');
+    expect(recovery).toHaveValue('');
+  });
 });
