@@ -22,6 +22,7 @@ import RecoveryCodes from '../RecoveryCodes/RecoveryCodes';
 import messages, { codeErrorMessage } from '../messages';
 import TwoFactorOff from './TwoFactorOff';
 import TwoFactorOn from './TwoFactorOn';
+import './TwoFactorAuthentication.css';
 
 /** What the page shows: null while the status is loading. */
 const currentView = (status, codes, setup) => {
