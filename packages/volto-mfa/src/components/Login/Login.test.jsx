@@ -2,7 +2,14 @@ import { fireEvent, render, screen, waitFor } from '@testing-library/react';
 import configureStore from 'redux-mock-store';
 import { Provider } from 'react-intl-redux';
 import { MemoryRouter } from 'react-router-dom';
+import { toast } from 'react-toastify';
 import config from '@plone/volto/registry';
+import { loginSucceeded } from '../../actions';
+import {
+  ACTION_CODE,
+  ACTION_SETUP,
+  CHALLENGE_KEYS,
+} from '../../helpers/contract';
 import Login from './Login';
 
 beforeAll(() => {
@@ -40,6 +47,21 @@ const requests = (store) =>
     .filter((action) => action.request)
     .map((action) => action.request.data);
 
+// The reply of the password step, with exactly the keys of the backend.
+const challengeReply = (values) => {
+  const reply = {
+    type: 'totp',
+    action: ACTION_CODE,
+    login: 'jane-id',
+    qr_code: null,
+    signature: '?login=jane-id&valid_until=1&signature=abc',
+    remember_device: false,
+    ...values,
+  };
+  expect(Object.keys(reply).sort()).toEqual([...CHALLENGE_KEYS].sort());
+  return reply;
+};
+
 const loggedIn = (store) =>
   store.getActions().find((action) => action.type === 'LOGIN_SUCCESS');
 
@@ -63,15 +85,12 @@ describe('Login', () => {
     const store = renderLogin([{ token: 'abc' }]);
     logInWithPassword();
     await waitFor(() => expect(loggedIn(store)).toBeTruthy());
-    expect(loggedIn(store).result).toEqual({ token: 'abc' });
+    expect(loggedIn(store)).toEqual(loginSucceeded('abc'));
     expect(requests(store)).toEqual([{ login: 'jane', password: 'secret' }]);
   });
 
   it('asks for the code', async () => {
-    const store = renderLogin([
-      { action: 'challenge', type: 'totp', login: 'jane-id' },
-      { token: 'abc' },
-    ]);
+    const store = renderLogin([challengeReply(), { token: 'abc' }]);
     logInWithPassword();
     expect(
       await screen.findByText(
@@ -81,14 +100,15 @@ describe('Login', () => {
     expect(screen.queryByText('Login Failed')).not.toBeInTheDocument();
     enterCode('123456');
     await waitFor(() => expect(loggedIn(store)).toBeTruthy());
-    expect(requests(store)[1]).toEqual({ login: 'jane-id', otp: '123456' });
+    expect(requests(store)[1]).toEqual({
+      login: 'jane-id',
+      otp: '123456',
+      signature: '?login=jane-id&valid_until=1&signature=abc',
+    });
   });
 
   it('shows an error for a wrong code', async () => {
-    const store = renderLogin([
-      { action: 'challenge', type: 'totp', login: 'jane-id' },
-      new Error('Unauthorized'),
-    ]);
+    const store = renderLogin([challengeReply(), new Error('Unauthorized')]);
     logInWithPassword();
     await screen.findByLabelText('Code');
     enterCode('000000');
@@ -100,7 +120,7 @@ describe('Login', () => {
 
   it('says when there were too many wrong codes', async () => {
     renderLogin([
-      { action: 'challenge', type: 'totp', login: 'jane-id' },
+      challengeReply(),
       Object.assign(new Error('Too Many Requests'), { status: 429 }),
     ]);
     logInWithPassword();
@@ -113,12 +133,10 @@ describe('Login', () => {
 
   it('sets up 2FA and shows the recovery codes', async () => {
     const store = renderLogin([
-      {
-        action: 'add',
-        type: 'totp',
-        login: 'jane-id',
+      challengeReply({
+        action: ACTION_SETUP,
         qr_code: 'otpauth://totp/jane-id@example.org?secret=ABCDEF',
-      },
+      }),
       { token: 'abc', recovery_codes: ['abcde-fghjk'] },
     ]);
     logInWithPassword();
@@ -128,7 +146,31 @@ describe('Login', () => {
     expect(loggedIn(store)).toBeFalsy();
     fireEvent.click(screen.getByLabelText('I have stored my recovery codes'));
     fireEvent.click(screen.getByRole('button', { name: 'Continue' }));
-    expect(loggedIn(store).result).toEqual({ token: 'abc' });
+    expect(loggedIn(store)).toEqual(loginSucceeded('abc'));
+  });
+
+  it('remembers the device when asked', async () => {
+    const store = renderLogin([
+      challengeReply({ remember_device: true }),
+      { token: 'abc' },
+    ]);
+    logInWithPassword();
+    fireEvent.click(
+      await screen.findByLabelText('Remember this device for 30 days'),
+    );
+    enterCode('123456');
+    await waitFor(() => expect(loggedIn(store)).toBeTruthy());
+    expect(requests(store)[1].remember).toBe(true);
+  });
+
+  it('says the login failed for a reply without token or challenge', async () => {
+    const error = vi.spyOn(toast, 'error');
+    const store = renderLogin([{}]);
+    logInWithPassword();
+    await waitFor(() => expect(error).toHaveBeenCalled());
+    error.mockRestore();
+    expect(screen.getByLabelText('Password')).toBeInTheDocument();
+    expect(loggedIn(store)).toBeFalsy();
   });
 
   describe('with a passkey', () => {
@@ -174,7 +216,7 @@ describe('Login', () => {
         await screen.findByRole('button', { name: 'Log in with a passkey' }),
       );
       await waitFor(() => expect(loggedIn(store)).toBeTruthy());
-      expect(loggedIn(store).result).toEqual({ token: 'abc' });
+      expect(loggedIn(store)).toEqual(loginSucceeded('abc'));
       const { publicKey } = navigator.credentials.get.mock.calls[0][0];
       expect(Array.from(new Uint8Array(publicKey.challenge))).toEqual([
         1, 2, 3,

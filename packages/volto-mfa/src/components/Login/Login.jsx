@@ -3,18 +3,10 @@
  * code step, or the QR code when 2FA still has to be set up, and then the
  * recovery codes.
  */
-import { useEffect, useState } from 'react';
+import { useEffect, useReducer } from 'react';
 import { useDispatch, useSelector, shallowEqual } from 'react-redux';
-import { Link, useHistory, useLocation } from 'react-router-dom';
-import {
-  Button,
-  Checkbox,
-  Container,
-  Form,
-  Input,
-  Message,
-  Segment,
-} from 'semantic-ui-react';
+import { useHistory, useLocation } from 'react-router-dom';
+import { Container, Segment } from 'semantic-ui-react';
 import { defineMessages, useIntl } from 'react-intl';
 import qs from 'query-string';
 import { toast } from 'react-toastify';
@@ -22,48 +14,35 @@ import { toast } from 'react-toastify';
 import Helmet from '@plone/volto/helpers/Helmet/Helmet';
 import { usePrevious } from '@plone/volto/helpers/Utils/usePrevious';
 import { useClient } from '@plone/volto/hooks/client/useClient';
-import config from '@plone/volto/registry';
 import Toast from '@plone/volto/components/manage/Toast/Toast';
-import { LOGIN } from '@plone/volto/constants/ActionTypes';
 import { logout } from '@plone/volto/actions/userSession/userSession';
 import { purgeMessages } from '@plone/volto/actions/messages/messages';
 
 import {
+  loginSucceeded,
   loginWithCode,
   loginWithPasskey,
   loginWithPassword,
   passkeyLoginOptions,
 } from '../../actions';
+import { isChallenge } from '../../helpers/contract';
 import { getPasskey, hasPasskeys, isCancelled } from '../../helpers/passkeys';
-import QRCodeSetup from '../QRCodeSetup/QRCodeSetup';
 import RecoveryCodes from '../RecoveryCodes/RecoveryCodes';
 import mfaMessages, { codeErrorMessage } from '../messages';
+import CodeStep from './CodeStep';
+import PasswordStep from './PasswordStep';
+import SetupStep from './SetupStep';
+import { initialState, loginReducer } from './reducer';
 
 const messages = defineMessages({
-  login: { id: 'Log in', defaultMessage: 'Log in' },
   Login: { id: 'Login', defaultMessage: 'Login' },
-  loginName: { id: 'Login Name', defaultMessage: 'Login Name' },
-  password: { id: 'Password', defaultMessage: 'Password' },
   loginFailed: { id: 'Login Failed', defaultMessage: 'Login Failed' },
   loginFailedContent: {
     id: 'Both email address and password are case sensitive, check that caps lock is not enabled.',
     defaultMessage:
       'Both email address and password are case sensitive, check that caps lock is not enabled.',
   },
-  register: { id: 'Register', defaultMessage: 'Register' },
-  forgotPassword: {
-    id: 'box_forgot_password_option',
-    defaultMessage: 'Forgot your password?',
-  },
 });
-
-const secretFromUri = (uri) => {
-  try {
-    return new URL(uri).searchParams.get('secret');
-  } catch {
-    return '';
-  }
-};
 
 const Login = (props) => {
   const intl = useIntl();
@@ -77,17 +56,8 @@ const Login = (props) => {
     qs.parse(props.location?.search ?? location.search).return_url ||
     location.pathname.replace(/\/[^/]*\/?$/, '') ||
     '/';
-
-  // password, code, setup or codes
-  const [step, setStep] = useState('password');
-  const [challenge, setChallenge] = useState(null);
-  const [code, setCode] = useState('');
-  const [remember, setRemember] = useState(false);
-  // The message for a refused code, or null.
-  const [codeError, setCodeError] = useState(null);
-  const [loading, setLoading] = useState(false);
-  const [passkeyLoading, setPasskeyLoading] = useState(false);
-  const [recovery, setRecovery] = useState(null);
+  const [state, update] = useReducer(loginReducer, initialState);
+  const { step, challenge, recovery, error, pending } = state;
 
   useEffect(() => {
     if (location?.state?.isLogout) {
@@ -112,45 +82,40 @@ const Login = (props) => {
 
   useEffect(() => () => toast.dismiss('loginFailed'), []);
 
-  const finish = (newToken) =>
-    dispatch({ type: `${LOGIN}_SUCCESS`, result: { token: newToken } });
+  const loginFailed = (content) =>
+    toast.error(
+      <Toast
+        error
+        title={intl.formatMessage(messages.loginFailed)}
+        content={intl.formatMessage(content)}
+      />,
+      { autoClose: false, toastId: 'loginFailed' },
+    );
 
-  const onPassword = (event) => {
-    event.preventDefault();
-    setLoading(true);
-    dispatch(
-      loginWithPassword(
-        document.getElementsByName('login')[0].value,
-        document.getElementsByName('password')[0].value,
-      ),
-    )
+  const onPassword = (login, password) => {
+    update({ type: 'request', pending: 'password' });
+    dispatch(loginWithPassword(login, password))
       .then((result) => {
-        setLoading(false);
         toast.dismiss('loginFailed');
         if (result?.token) {
-          finish(result.token);
-          return;
+          update({ type: 'done' });
+          dispatch(loginSucceeded(result.token));
+        } else if (isChallenge(result)) {
+          update({ type: 'challenge', challenge: result });
+        } else {
+          throw new Error('No token and no challenge');
         }
-        setChallenge(result);
-        setStep(result?.action === 'add' ? 'setup' : 'code');
       })
       .catch(() => {
-        setLoading(false);
-        toast.error(
-          <Toast
-            error
-            title={intl.formatMessage(messages.loginFailed)}
-            content={intl.formatMessage(messages.loginFailedContent)}
-          />,
-          { autoClose: false, toastId: 'loginFailed' },
-        );
+        update({ type: 'failed' });
+        loginFailed(messages.loginFailedContent);
       });
   };
 
   // No login name needed: the browser offers the passkeys it has for this
   // site, and a passkey replaces both password and code.
   const onPasskey = () => {
-    setPasskeyLoading(true);
+    update({ type: 'request', pending: 'passkey' });
     toast.dismiss('loginFailed');
     dispatch(passkeyLoginOptions())
       .then(({ options, challenge }) =>
@@ -159,199 +124,70 @@ const Login = (props) => {
         ),
       )
       .then((result) => {
-        setPasskeyLoading(false);
-        finish(result.token);
+        update({ type: 'done' });
+        dispatch(loginSucceeded(result.token));
       })
       .catch((error) => {
-        setPasskeyLoading(false);
+        update({ type: 'failed' });
         if (isCancelled(error)) return;
-        toast.error(
-          <Toast
-            error
-            title={intl.formatMessage(messages.loginFailed)}
-            content={intl.formatMessage(mfaMessages.loginPasskeyFailed)}
-          />,
-          { autoClose: false, toastId: 'loginFailed' },
-        );
+        loginFailed(mfaMessages.loginPasskeyFailed);
       });
   };
 
-  const onCode = (value) => {
-    setLoading(true);
-    setCodeError(null);
+  const onCode = (code, remember = false) => {
+    update({ type: 'request', pending: 'code' });
     dispatch(
-      loginWithCode(challenge.login, value, {
+      loginWithCode(challenge.login, code, {
         remember,
         signature: challenge.signature,
       }),
     )
       .then((result) => {
-        setLoading(false);
         if (result?.recovery_codes) {
           // 2FA was just set up: show the codes before logging in.
-          setRecovery(result);
-          setStep('codes');
+          update({ type: 'recovery', result });
         } else if (result?.token) {
-          finish(result.token);
+          update({ type: 'done' });
+          dispatch(loginSucceeded(result.token));
         } else {
-          setCodeError(mfaMessages.codeInvalid);
+          update({ type: 'failed', error: mfaMessages.codeInvalid });
         }
       })
-      .catch((error) => {
-        setLoading(false);
-        setCodeError(codeErrorMessage(error));
-      });
+      .catch((error) =>
+        update({ type: 'failed', error: codeErrorMessage(error) }),
+      );
   };
-
-  const codeErrorBox = codeError && (
-    <Message negative>{intl.formatMessage(codeError)}</Message>
-  );
 
   return (
     <div id="page-login">
       <Helmet title={intl.formatMessage(messages.Login)} />
       <Container text>
         {step === 'password' && (
-          <Form method="post" onSubmit={onPassword}>
-            <Segment.Group raised>
-              <Segment className="primary">
-                {intl.formatMessage(messages.Login)}
-              </Segment>
-              <Segment className="form">
-                <Form.Field>
-                  <label htmlFor="login">
-                    {intl.formatMessage(messages.loginName)}
-                  </label>
-                  <Input
-                    id="login"
-                    name="login"
-                    autoComplete="username"
-                    // eslint-disable-next-line jsx-a11y/no-autofocus
-                    autoFocus
-                  />
-                </Form.Field>
-                <Form.Field>
-                  <label htmlFor="password">
-                    {intl.formatMessage(messages.password)}
-                  </label>
-                  <Input
-                    type="password"
-                    id="password"
-                    name="password"
-                    autoComplete="current-password"
-                  />
-                </Form.Field>
-                {config.settings.showSelfRegistration && (
-                  <p className="help">
-                    <Link to="/register">
-                      {intl.formatMessage(messages.register)}
-                    </Link>
-                  </p>
-                )}
-                <p className="help">
-                  <Link to="/passwordreset">
-                    {intl.formatMessage(messages.forgotPassword)}
-                  </Link>
-                </p>
-              </Segment>
-              <Segment className="actions" clearing>
-                <Button
-                  primary
-                  floated="right"
-                  type="submit"
-                  id="login-form-submit"
-                  loading={loading}
-                  disabled={!isClient}
-                >
-                  {intl.formatMessage(messages.login)}
-                </Button>
-                {isClient && hasPasskeys() && (
-                  <Button
-                    basic
-                    primary
-                    floated="left"
-                    type="button"
-                    id="login-form-passkey"
-                    loading={passkeyLoading}
-                    onClick={onPasskey}
-                  >
-                    {intl.formatMessage(mfaMessages.loginPasskey)}
-                  </Button>
-                )}
-              </Segment>
-            </Segment.Group>
-          </Form>
+          <PasswordStep
+            onSubmit={onPassword}
+            onPasskey={onPasskey}
+            loading={pending === 'password'}
+            passkeyLoading={pending === 'passkey'}
+            disabled={!isClient}
+            showPasskey={isClient && hasPasskeys()}
+          />
         )}
-
         {step === 'code' && (
-          <Form
-            onSubmit={(event) => {
-              event.preventDefault();
-              onCode(code);
-            }}
-          >
-            <Segment.Group raised>
-              <Segment className="primary">
-                {intl.formatMessage(mfaMessages.title)}
-              </Segment>
-              <Segment className="form">
-                <p>{intl.formatMessage(mfaMessages.loginCode)}</p>
-                {codeErrorBox}
-                <Form.Field>
-                  <label htmlFor="mfa-code">
-                    {intl.formatMessage(mfaMessages.code)}
-                  </label>
-                  <Input
-                    id="mfa-code"
-                    autoComplete="one-time-code"
-                    // eslint-disable-next-line jsx-a11y/no-autofocus
-                    autoFocus
-                    required
-                    value={code}
-                    onChange={(event, { value }) => setCode(value)}
-                  />
-                  <p className="help">
-                    {intl.formatMessage(mfaMessages.codeHelp)}
-                  </p>
-                </Form.Field>
-                {challenge?.remember_device && (
-                  <Form.Field>
-                    <Checkbox
-                      id="mfa-remember"
-                      label={intl.formatMessage(mfaMessages.remember)}
-                      checked={remember}
-                      onChange={(event, { checked }) => setRemember(checked)}
-                    />
-                  </Form.Field>
-                )}
-              </Segment>
-              <Segment className="actions" clearing>
-                <Button primary floated="right" type="submit" loading={loading}>
-                  {intl.formatMessage(mfaMessages.verify)}
-                </Button>
-              </Segment>
-            </Segment.Group>
-          </Form>
+          <CodeStep
+            onSubmit={onCode}
+            loading={pending === 'code'}
+            error={error}
+            offerRemember={challenge.remember_device}
+          />
         )}
-
         {step === 'setup' && (
-          <Segment.Group raised>
-            <Segment className="primary">
-              {intl.formatMessage(mfaMessages.title)}
-            </Segment>
-            <Segment>
-              <p>{intl.formatMessage(mfaMessages.loginSetUp)}</p>
-              {codeErrorBox}
-              <QRCodeSetup
-                qrCode={challenge.qr_code}
-                secret={secretFromUri(challenge.qr_code)}
-                onSubmit={onCode}
-                loading={loading}
-              />
-            </Segment>
-          </Segment.Group>
+          <SetupStep
+            qrCode={challenge.qr_code}
+            onSubmit={onCode}
+            loading={pending === 'code'}
+            error={error}
+          />
         )}
-
         {step === 'codes' && (
           <Segment.Group raised>
             <Segment className="primary">
@@ -360,7 +196,7 @@ const Login = (props) => {
             <Segment>
               <RecoveryCodes
                 codes={recovery.recovery_codes}
-                onContinue={() => finish(recovery.token)}
+                onContinue={() => dispatch(loginSucceeded(recovery.token))}
               />
             </Segment>
           </Segment.Group>
