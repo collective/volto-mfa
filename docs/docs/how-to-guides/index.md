@@ -18,6 +18,12 @@ This part of the documentation contains how-to guides, including installation an
 https://diataxis.fr/how-to-guides/
 ```
 
+```{toctree}
+:maxdepth: 1
+
+install
+```
+
 
 ## Authors
 
