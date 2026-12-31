@@ -9,14 +9,35 @@ myst:
 
 # Volto MFA
 
-Welcome to the documentation for Volto MFA!
-Two-factor authentication for Volto, with pas.plugins.tfa
+Volto MFA adds two-factor authentication (2FA) to the Volto frontend of {term}`Plone`.
+After the password, users enter a code from an authenticator app on their phone, or log in with a {term}`passkey` instead of password and code.
+The checks themselves run on the backend, in [pas.plugins.tfa](https://github.com/collective/pas.plugins.tfa).
 
-This scaffold provides a ready-to-use environment for creating comprehensive documentation for {term}`Plone` projects, based on {term}`Plone Sphinx Theme`.
+```{image} /_static/images/code-step.png
+:alt: The code step after the password: a Code field for the code from the authenticator app, the option "Remember this device for 30 days" and a "Verify" button.
+:width: 408px
+```
 
-Built with Markedly Structured Text ({term}`MyST`), this environment supports rich formatting, directives, and extensions tailored for technical documentation.
+New to the add-on?
+Start with {doc}`concepts/about-two-factor-authentication`, which explains what the add-on does and how it works together with the backend.
 
-It's structured following the [Diátaxis](https://diataxis.fr/) documentation framework.
+This documentation follows the [Diátaxis](https://diataxis.fr/) framework.
+
+```{toctree}
+:caption: Concepts
+:maxdepth: 2
+:hidden: true
+
+concepts/index
+```
+
+```{toctree}
+:caption: Tutorials
+:maxdepth: 2
+:hidden: true
+
+tutorials/index
+```
 
 ```{toctree}
 :caption: How to guides
@@ -32,22 +53,6 @@ how-to-guides/index
 :hidden: true
 
 reference/index
-```
-
-```{toctree}
-:caption: Tutorials
-:maxdepth: 2
-:hidden: true
-
-tutorials/index
-```
-
-```{toctree}
-:caption: Concepts
-:maxdepth: 2
-:hidden: true
-
-concepts/index
 ```
 
 ```{toctree}

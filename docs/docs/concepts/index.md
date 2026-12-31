@@ -1,20 +1,32 @@
 ---
 myst:
   html_meta:
-    "description": "Volto MFA concepts"
-    "property=og:description": "Volto MFA concepts"
+    "description": "Background and design decisions of Volto MFA: why it works the way it does"
+    "property=og:description": "Background and design decisions of Volto MFA: why it works the way it does"
     "property=og:title": "Volto MFA concepts"
-    "keywords": "Plone, Volto MFA, concepts"
+    "keywords": "Plone, Volto MFA, concepts, two-factor authentication, passkeys, recovery codes"
 ---
 
 # Concepts
 
-This part of the documentation contains conceptual guides, including design defense and explanation of concepts for deeper study.
-The Diátaxis framework also calls this class of documentation _explanation_.
+These pages explain how Volto MFA works and why it works that way.
+They don't give steps to follow.
+Read them to understand the add-on before you install it, or when you want to know why it asks for a code at a certain moment.
 
-> Explanation is a discursive treatment of a subject, that permits reflection.
-> Explanation is understanding-oriented.
+If you are new to the add-on, start with {doc}`about-two-factor-authentication`.
+The other pages each cover one part of it.
+
+```{toctree}
+:maxdepth: 1
+
+about-two-factor-authentication
+about-the-login
+about-recovery-codes
+about-remembering-a-device
+about-optional-and-required
+about-passkeys
+```
 
 ```{seealso}
-https://diataxis.fr/explanation/
+These pages are the _explanation_ part of the [Diátaxis](https://diataxis.fr/explanation/) documentation framework.
 ```

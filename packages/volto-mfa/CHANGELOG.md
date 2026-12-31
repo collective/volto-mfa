@@ -19,3 +19,7 @@
 
 - The login form is split into steps: a reducer, `PasswordStep`, `CodeStep` and `SetupStep` with controlled inputs, `loginSucceeded(token)` as the only link to Volto's login reducer, and `helpers/contract.js` with the keys of the `@login` challenge reply. [#3](https://github.com/collective/volto-mfa/issues/3)
 - The two-factor authentication page derives one view (`codes`, `setup`, `on`, `off`) and renders `TwoFactorOn` or `TwoFactorOff`; each code form has its own input. [#4](https://github.com/collective/volto-mfa/issues/4)
+
+### Documentation
+
+- Concepts pages that explain the add-on, with screenshots: two-factor authentication in Volto, the login with a code step, recovery codes, remembering a device, optional and required 2FA, and passkeys. A glossary with the terms they use, and the shield logo instead of the scaffold's.

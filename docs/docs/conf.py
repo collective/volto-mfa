@@ -131,7 +131,7 @@ suppress_warnings = []
 # a list of builtin themes.
 html_theme = "plone_sphinx_theme"  # This can be configured
 html_logo = "_static/logo.svg"
-html_favicon = "_static/favicon.ico"
+html_favicon = "_static/favicon.svg"
 # The default value includes icon-links. Override it with that item omitted,
 # then add it to html_theme_options[footer_content_items].
 html_sidebars = {
