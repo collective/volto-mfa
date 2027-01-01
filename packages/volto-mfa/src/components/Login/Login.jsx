@@ -33,6 +33,7 @@ import CodeStep from './CodeStep';
 import PasswordStep from './PasswordStep';
 import SetupStep from './SetupStep';
 import { initialState, loginReducer } from './reducer';
+import './Login.css';
 
 const messages = defineMessages({
   Login: { id: 'Login', defaultMessage: 'Login' },

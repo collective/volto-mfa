@@ -119,7 +119,7 @@ If it shows another address, passkeys can't be added on this site, but codes fro
 ## Check the installation
 
 1.  Open `https://<your-host>/login`.
-    The login form shows {guilabel}`Log in with a passkey` next to {guilabel}`Log in`, in browsers that support passkeys.
+    The login form shows {guilabel}`Passkey` next to {guilabel}`Log in`, in browsers that support passkeys.
 2.  Log in, and open the personal tools menu.
     It has an item {guilabel}`Two-factor authentication`, which opens `https://<your-host>/two-factor-authentication`.
 3.  As a site administrator, go to {menuselection}`Site Setup --> Users`.

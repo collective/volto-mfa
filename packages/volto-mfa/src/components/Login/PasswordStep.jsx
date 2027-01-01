@@ -4,8 +4,11 @@ import { Button, Form, Input, Segment } from 'semantic-ui-react';
 import { defineMessages, useIntl } from 'react-intl';
 
 import config from '@plone/volto/registry';
+import Icon from '@plone/volto/components/theme/Icon/Icon';
+import fingerprintSVG from '@plone/volto/icons/finger-print.svg';
 
 import mfaMessages from '../messages';
+import './PasswordStep.css';
 
 const messages = defineMessages({
   login: { id: 'Log in', defaultMessage: 'Log in' },
@@ -20,8 +23,8 @@ const messages = defineMessages({
 });
 
 /**
- * Login name and password, as in Volto's login form, and "Log in with a
- * passkey" when the browser has passkeys.
+ * Login name and password, as in Volto's login form, and a Passkey button
+ * when the browser has passkeys.
  */
 const PasswordStep = ({
   onSubmit,
@@ -88,10 +91,9 @@ const PasswordStep = ({
             </Link>
           </p>
         </Segment>
-        <Segment className="actions" clearing>
+        <Segment className="actions mfa-login-actions">
           <Button
             primary
-            floated="right"
             type="submit"
             id="login-form-submit"
             loading={loading}
@@ -101,15 +103,15 @@ const PasswordStep = ({
           </Button>
           {showPasskey && (
             <Button
-              basic
-              primary
-              floated="left"
+              secondary
               type="button"
               id="login-form-passkey"
+              aria-label={intl.formatMessage(mfaMessages.loginPasskey)}
               loading={passkeyLoading}
               onClick={onPasskey}
             >
-              {intl.formatMessage(mfaMessages.loginPasskey)}
+              <Icon name={fingerprintSVG} size="1.25em" ariaHidden />
+              {intl.formatMessage(mfaMessages.passkey)}
             </Button>
           )}
         </Segment>

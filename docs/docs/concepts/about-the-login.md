@@ -18,12 +18,12 @@ This page follows those two steps, and explains the choices behind them.
 The login form of Volto MFA looks like Volto's own form.
 
 ```{image} /_static/images/login-form.png
-:alt: The login form with Login Name and Password, a "Forgot your password?" link, a "Log in with a passkey" link and a "Log in" button.
+:alt: The login form with Login Name and Password, a "Forgot your password?" link, a "Log in" button and a "Passkey" button.
 :width: 408px
 ```
 
-The only addition is {guilabel}`Log in with a passkey`.
-The add-on shows that link only in browsers that support passkeys.
+The only addition is the {guilabel}`Passkey` button.
+The add-on shows that button only in browsers that support passkeys.
 A passkey replaces both steps, so it has its own page: {doc}`about-passkeys`.
 
 The form sends the login name and password to the `@login` endpoint of the REST API, like Volto does.

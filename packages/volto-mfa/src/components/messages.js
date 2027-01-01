@@ -161,6 +161,7 @@ const messages = defineMessages({
     id: 'Log in with a passkey',
     defaultMessage: 'Log in with a passkey',
   },
+  passkey: { id: 'Passkey', defaultMessage: 'Passkey' },
   loginPasskeyFailed: {
     id: 'This passkey does not work on this site. Log in with your password, or choose another passkey.',
     defaultMessage:
@@ -195,9 +196,9 @@ const messages = defineMessages({
   addPasskey: { id: 'Add a passkey', defaultMessage: 'Add a passkey' },
   removePasskey: { id: 'Remove', defaultMessage: 'Remove' },
   passkeyIsAdded: {
-    id: 'The passkey is added. Next time, log in with "Log in with a passkey".',
+    id: 'The passkey is added. Next time, log in with the "Passkey" button.',
     defaultMessage:
-      'The passkey is added. Next time, log in with "Log in with a passkey".',
+      'The passkey is added. Next time, log in with the "Passkey" button.',
   },
   passkeyIsRemoved: {
     id: 'The passkey is removed. Also remove it from your device or password manager.',
