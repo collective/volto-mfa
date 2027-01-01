@@ -5,3 +5,8 @@
   padding-right: 1em;
   padding-left: 1em;
 }
+
+/* A help text below its input, as in Volto's inline fields. */
+#page-login .field > .help {
+  margin-top: 0.5rem;
+}
