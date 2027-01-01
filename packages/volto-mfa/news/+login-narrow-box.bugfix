@@ -1,1 +1,1 @@
-The login form fits Volto's narrow login box: "Log in with a passkey" gets its own line below the Log in button, in the size of the "Forgot your password?" link, and the QR code of the setup step is above the steps instead of over them. @jladage
+The login form fits Volto's narrow login box: the fields are no longer against its edge, "Log in with a passkey" gets its own line below the Log in button, in the size of the "Forgot your password?" link, and the QR code of the setup step is above the steps instead of over them. @jladage

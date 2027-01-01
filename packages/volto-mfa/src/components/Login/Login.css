@@ -1,0 +1,7 @@
+/* Volto's theme takes the padding off form segments, for the grid columns of
+   its own login form. These forms have no grid: the fields get the padding of
+   the segments above and below them. */
+#page-login .ui.segment.form {
+  padding-right: 1em;
+  padding-left: 1em;
+}
