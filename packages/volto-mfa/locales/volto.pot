@@ -1,7 +1,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: Plone\n"
-"POT-Creation-Date: 2026-12-31T11:41:18.879Z\n"
+"POT-Creation-Date: 2027-01-01T15:31:25.926Z\n"
 "Last-Translator: Plone i18n <plone-i18n@lists.sourceforge.net>\n"
 "Language-Team: Plone i18n <plone-i18n@lists.sourceforge.net>\n"
 "Content-Type: text/plain; charset=utf-8\n"
@@ -149,6 +149,11 @@ msgstr ""
 msgid "Never"
 msgstr ""
 
+#. Default: "Passkey"
+#: components/messages
+msgid "Passkey"
+msgstr ""
+
 #. Default: "Passkeys"
 #: components/messages
 msgid "Passkeys"
@@ -229,9 +234,9 @@ msgstr ""
 msgid "The code is not valid. Two-factor authentication is still on."
 msgstr ""
 
-#. Default: "The passkey is added. Next time, log in with \"Log in with a passkey\"."
+#. Default: "The passkey is added. Next time, log in with the \"Passkey\" button."
 #: components/messages
-msgid "The passkey is added. Next time, log in with \"Log in with a passkey\"."
+msgid "The passkey is added. Next time, log in with the \"Passkey\" button."
 msgstr ""
 
 #. Default: "The passkey is removed. Also remove it from your device or password manager."

@@ -21,9 +21,9 @@ backend. It has the same features as the Classic UI of pas.plugins.tfa:
   stored my recovery codes".
 - **Remember this device for 30 days**: a checkbox in the code step, when the
   site allows it.
-- **Log in with a passkey**: a button on the login form. The browser offers
-  the passkeys it has for the site, and after the fingerprint, face or device
-  PIN the user is logged in, without password and code. On a Mac this goes
+- **Log in with a passkey**: a Passkey button on the login form. The browser
+  offers the passkeys it has for the site, and after the fingerprint, face or
+  device PIN the user is logged in, without password and code. On a Mac this goes
   straight to Touch ID. Users add and remove passkeys on the Two-factor
   authentication page, after entering their password.
 - **Two-factor authentication page** (`/two-factor-authentication`): set up

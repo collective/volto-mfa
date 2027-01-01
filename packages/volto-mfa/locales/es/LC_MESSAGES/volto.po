@@ -154,6 +154,11 @@ msgstr "Nombre"
 msgid "Never"
 msgstr "Nunca"
 
+#. Default: "Passkey"
+#: components/messages
+msgid "Passkey"
+msgstr "Llave de acceso"
+
 #. Default: "Passkeys"
 #: components/messages
 msgid "Passkeys"
@@ -234,10 +239,10 @@ msgstr "El código no es válido. Introduce el código actual."
 msgid "The code is not valid. Two-factor authentication is still on."
 msgstr "El código no es válido. La autenticación de dos factores sigue activada."
 
-#. Default: "The passkey is added. Next time, log in with \"Log in with a passkey\"."
+#. Default: "The passkey is added. Next time, log in with the \"Passkey\" button."
 #: components/messages
-msgid "The passkey is added. Next time, log in with \"Log in with a passkey\"."
-msgstr "La llave de acceso se ha añadido. La próxima vez, inicia sesión con «Iniciar sesión con una llave de acceso»."
+msgid "The passkey is added. Next time, log in with the \"Passkey\" button."
+msgstr "La llave de acceso se ha añadido. La próxima vez, inicia sesión con el botón «Llave de acceso»."
 
 #. Default: "The passkey is removed. Also remove it from your device or password manager."
 #: components/messages

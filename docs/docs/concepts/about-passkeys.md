@@ -33,11 +33,11 @@ That is why pas.plugins.tfa treats a passkey login as a complete login with 2FA,
 Asking for a code after a passkey would add work without adding protection.
 
 ```{image} /_static/images/login-form.png
-:alt: The login form with "Log in with a passkey" in the bottom left corner, next to the "Log in" button.
+:alt: The login form with a "Passkey" button in the bottom right corner, next to the "Log in" button.
 :width: 408px
 ```
 
-{guilabel}`Log in with a passkey` doesn't need a login name.
+{guilabel}`Passkey` doesn't need a login name.
 The passkeys are made as _discoverable_ credentials, so the browser knows which accounts it has for the site and offers them.
 On a Mac this goes straight to Touch ID, and on Windows to Windows Hello.
 The site asks the browser to prefer a passkey on the device itself, so the browser doesn't first ask for a security key.

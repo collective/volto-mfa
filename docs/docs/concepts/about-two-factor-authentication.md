@@ -64,7 +64,7 @@ That leaves the frontend with the parts people see and touch:
 
 - the login form, with the code step after the password,
 - the Two-factor authentication page, where users set up 2FA and manage their recovery codes and passkeys,
-- the {guilabel}`Log in with a passkey` button.
+- the {guilabel}`Passkey` button on the login form.
 
 The frontend never decides whether a code is valid, and it never stores a secret.
 It sends what the user types to the REST API and shows the answer.

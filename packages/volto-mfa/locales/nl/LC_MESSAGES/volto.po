@@ -14,7 +14,7 @@ msgstr ""
 #. Default: "Add a passkey"
 #: components/messages
 msgid "Add a passkey"
-msgstr "Toegangssleutel toevoegen"
+msgstr "PassKey toevoegen"
 
 #. Default: "Added"
 #: components/messages
@@ -114,7 +114,7 @@ msgstr "Inloggen"
 #. Default: "Log in with a passkey"
 #: components/messages
 msgid "Log in with a passkey"
-msgstr "Inloggen met een toegangssleutel"
+msgstr "Inloggen met een PassKey"
 
 #. Default: "Login"
 #: components/Login/Login
@@ -147,10 +147,15 @@ msgstr "Naam"
 msgid "Never"
 msgstr "Nooit"
 
+#. Default: "Passkey"
+#: components/messages
+msgid "Passkey"
+msgstr "PassKey"
+
 #. Default: "Passkeys"
 #: components/messages
 msgid "Passkeys"
-msgstr "Toegangssleutels"
+msgstr "PassKeys"
 
 #. Default: "Password"
 #: components/Login/PasswordStep
@@ -227,15 +232,15 @@ msgstr "De code is niet geldig. Vul de huidige code in."
 msgid "The code is not valid. Two-factor authentication is still on."
 msgstr "De code is niet geldig. Tweestapsverificatie staat nog aan."
 
-#. Default: "The passkey is added. Next time, log in with \"Log in with a passkey\"."
+#. Default: "The passkey is added. Next time, log in with the \"Passkey\" button."
 #: components/messages
-msgid "The passkey is added. Next time, log in with \"Log in with a passkey\"."
-msgstr "De toegangssleutel is toegevoegd. Log de volgende keer in met ‘Inloggen met een toegangssleutel’."
+msgid "The passkey is added. Next time, log in with the \"Passkey\" button."
+msgstr "De PassKey is toegevoegd. Log de volgende keer in met de knop ‘PassKey’."
 
 #. Default: "The passkey is removed. Also remove it from your device or password manager."
 #: components/messages
 msgid "The passkey is removed. Also remove it from your device or password manager."
-msgstr "De toegangssleutel is verwijderd. Verwijder hem ook van je apparaat of uit je wachtwoordmanager."
+msgstr "De PassKey is verwijderd. Verwijder hem ook van je apparaat of uit je wachtwoordmanager."
 
 #. Default: "The password is not valid."
 #: components/messages
@@ -245,17 +250,17 @@ msgstr "Het wachtwoord is niet geldig."
 #. Default: "This browser does not support passkeys."
 #: components/messages
 msgid "This browser does not support passkeys."
-msgstr "Deze browser ondersteunt geen toegangssleutels."
+msgstr "Deze browser ondersteunt geen PassKeys."
 
 #. Default: "This device already has a passkey for this site."
 #: components/messages
 msgid "This device already has a passkey for this site."
-msgstr "Dit apparaat heeft al een toegangssleutel voor deze site."
+msgstr "Dit apparaat heeft al een PassKey voor deze site."
 
 #. Default: "This passkey does not work on this site. Log in with your password, or choose another passkey."
 #: components/messages
 msgid "This passkey does not work on this site. Log in with your password, or choose another passkey."
-msgstr "Deze toegangssleutel werkt niet op deze site. Log in met je wachtwoord, of kies een andere toegangssleutel."
+msgstr "Deze PassKey werkt niet op deze site. Log in met je wachtwoord, of kies een andere PassKey."
 
 #. Default: "To make new recovery codes, enter the code from your authenticator app, or one of your recovery codes"
 #: components/messages
@@ -330,7 +335,7 @@ msgstr "Bij het inloggen vul je na je wachtwoord een code uit je authenticator-a
 #. Default: "With a passkey you log in with your fingerprint, face or device PIN, without password and code. Passkeys only work on this site, so they cannot be phished."
 #: components/messages
 msgid "With a passkey you log in with your fingerprint, face or device PIN, without password and code. Passkeys only work on this site, so they cannot be phished."
-msgstr "Met een toegangssleutel log je in met je vingerafdruk, gezicht of de pincode van je apparaat, zonder wachtwoord en code. Toegangssleutels werken alleen op deze site, dus ze kunnen niet worden buitgemaakt met phishing."
+msgstr "Met een PassKey log je in met je vingerafdruk, gezicht of de pincode van je apparaat, zonder wachtwoord en code. PassKeys werken alleen op deze site, dus ze kunnen niet worden buitgemaakt met phishing."
 
 #. Default: "With two-factor authentication, you enter a code from an authenticator app on your phone after your password. Someone who knows your password can't log in without your phone."
 #: components/messages
@@ -340,7 +345,7 @@ msgstr "Met tweestapsverificatie vul je na je wachtwoord een code in uit een aut
 #. Default: "You have no passkeys yet."
 #: components/messages
 msgid "You have no passkeys yet."
-msgstr "Je hebt nog geen toegangssleutels."
+msgstr "Je hebt nog geen PassKeys."
 
 #. Default: "You have {count} recovery codes left. Making new codes replaces the old ones."
 #: components/messages
