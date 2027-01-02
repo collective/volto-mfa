@@ -10,3 +10,8 @@
 #page-login .field > .help {
   margin-top: 0.5rem;
 }
+
+/* Space between the login box and the footer. */
+#page-login {
+  margin-bottom: 4rem;
+}
